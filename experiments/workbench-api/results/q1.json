@@ -1,0 +1,54 @@
+{
+  "base": "https://core.iqidis.ai/api/public/workbench/v1",
+  "started_utc": "2026-10-19T19:18:14Z",
+  "total_seconds": 8.2,
+  "kind": "text",
+  "question": "What is the limitation period for a breach of contract claim in England and Wales, and when does it start to run?",
+  "tier": "balanced",
+  "call": {
+    "status": 200,
+    "seconds": 8.2,
+    "headers": {
+      "X-Workbench-Builtin-Tools": "on",
+      "X-Workbench-Capabilities-Used": "web_search",
+      "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+    },
+    "body": {
+      "id": "chatcmpl-cc411c76-e729-46c7-8370-7ba7285270b0",
+      "object": "chat.completion",
+      "created": 1792437495,
+      "model": "balanced",
+      "system_fingerprint": "wb_e45c3ef3fe2b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "For an ordinary (“simple”) contract claim in England and Wales, the limitation period is **six years** from the date the cause of action accrued: generally, the date the contractual breach occurred—not the date the claimant discovered it. [Limitation Act 1980, s.5](https://www.legislation.gov.uk/ukpga/1980/58/section/5)\n\nA key exception is a contract made by **deed**, for which the usual period is **12 years** from accrual. There are also potential exceptions or postponements, for example fraud, deliberate concealment, disability, acknowledgments/part-payments of debt, and some specialist statutory claims.",
+            "refusal": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 41483,
+        "completion_tokens": 357,
+        "total_tokens": 41873,
+        "prompt_tokens_details": {
+          "cached_tokens": 23442
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 33
+        }
+      },
+      "workbench": {
+        "builtin_tools": true,
+        "capabilities_used": [
+          "web_search"
+        ]
+      }
+    }
+  },
+  "text": "For an ordinary (“simple”) contract claim in England and Wales, the limitation period is **six years** from the date the cause of action accrued: generally, the date the contractual breach occurred—not the date the claimant discovered it. [Limitation Act 1980, s.5](https://www.legislation.gov.uk/ukpga/1980/58/section/5)\n\nA key exception is a contract made by **deed**, for which the usual period is **12 years** from accrual. There are also potential exceptions or postponements, for example fraud, deliberate concealment, disability, acknowledgments/part-payments of debt, and some specialist statutory claims."
+}

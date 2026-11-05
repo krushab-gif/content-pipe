@@ -1,0 +1,177 @@
+<title>AI Demand Letter Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fbfaf7;--fg:#1c1a16;--muted:#5f5a50;--line:#e3dfd6;--accent:#1f4e79;--accent-ink:#163a5a;--panel:#f3f0e9;--panel-strong:#e9e4d8;--irys:#eef3f8;--irys-line:#c9d8e8;--warn:#8a3b1b;--max:46rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15140f;--fg:#ebe7de;--muted:#aaa397;--line:#2d2a23;--accent:#8fb4d9;--accent-ink:#b7d0e8;--panel:#1d1b15;--panel-strong:#26231b;--irys:#171d24;--irys-line:#2a3a4c;--warn:#e0956f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15140f;--fg:#ebe7de;--muted:#aaa397;--line:#2d2a23;--accent:#8fb4d9;--accent-ink:#b7d0e8;--panel:#1d1b15;--panel-strong:#26231b;--irys:#171d24;--irys-line:#2a3a4c;--warn:#e0956f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:1.0625rem;line-height:1.6;padding-block:0 4rem;padding-inline:16px}
+.wrap{max-width:var(--max);margin:0 auto}
+.site{font-family:Inter,system-ui,sans-serif;font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-block:1.25rem .75rem;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.site b{color:var(--fg);font-weight:600}
+header.art{padding-block:2.25rem 1.25rem}
+.crumb{font-family:Inter,system-ui,sans-serif;font-size:.8125rem;color:var(--muted);margin:0 0 .9rem}
+.crumb a{color:var(--accent);text-decoration:none}
+h1{font-size:clamp(1.85rem,4.5vw,2.5rem);line-height:1.15;font-weight:600;margin:0 0 .9rem;text-wrap:balance;letter-spacing:-.01em}
+.meta{font-family:Inter,system-ui,sans-serif;font-size:.8125rem;color:var(--muted);display:flex;gap:.6rem 1.25rem;flex-wrap:wrap;margin:0}
+.meta time{font-variant-numeric:tabular-nums}
+.lede{font-size:1.15rem;line-height:1.55;border-left:3px solid var(--accent);padding-left:1rem;margin:1.5rem 0 0}
+h2{font-size:1.45rem;font-weight:600;line-height:1.25;margin:2.6rem 0 .9rem;text-wrap:balance;letter-spacing:-.005em}
+h2 .n{color:var(--accent);font-family:Inter,system-ui,sans-serif;font-size:.8rem;letter-spacing:.08em;display:block;margin-bottom:.35rem;font-weight:600}
+p{margin:0 0 1.05rem}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.tblwrap{overflow-x:auto;margin:1.25rem 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:40rem;font-family:Inter,system-ui,sans-serif;font-size:.875rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+.note{font-family:Inter,system-ui,sans-serif;font-size:.85rem;color:var(--muted)}
+ol.check{counter-reset:c;list-style:none;padding:0;margin:1.25rem 0}
+ol.check li{counter-increment:c;display:grid;grid-template-columns:2.25rem 1fr;gap:.75rem;padding:.8rem 0;border-top:1px solid var(--line)}
+ol.check li:last-child{border-bottom:1px solid var(--line)}
+ol.check li::before{content:counter(c,decimal-leading-zero);font-family:Inter,system-ui,sans-serif;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:.15rem}
+ol.check li p{margin:0}
+ul.give{padding-left:1.2rem;margin:0 0 1.05rem}
+ul.give li{margin-bottom:.45rem}
+.fail{padding:1rem 1.1rem;background:var(--panel);border-radius:6px;margin:0 0 1rem}
+.fail b{display:block;font-family:Inter,system-ui,sans-serif;font-size:.95rem;margin-bottom:.3rem}
+.fail p{margin:0}
+.example{border:1px solid var(--line);border-radius:6px;padding:1.2rem 1.25rem;margin:1.25rem 0}
+.example .tag{font-family:Inter,system-ui,sans-serif;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.example p:last-child{margin:0}
+.irys{background:var(--irys);border:1px solid var(--irys-line);border-radius:8px;padding:1.4rem 1.5rem;margin:2.5rem 0}
+.irys h2{margin:0 0 .8rem;font-size:1.3rem}
+.irys p:last-of-type{margin:0}
+.irys .disc{font-family:Inter,system-ui,sans-serif;font-size:.8rem;color:var(--muted);margin-top:.9rem;padding-top:.7rem;border-top:1px solid var(--irys-line)}
+.faq details{border-top:1px solid var(--line);padding:.85rem 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-family:Inter,system-ui,sans-serif;font-weight:500;flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:.6rem 0 0;color:var(--fg)}
+.sources{font-family:Inter,system-ui,sans-serif;font-size:.85rem;line-height:1.55;color:var(--muted)}
+.updated{font-family:Inter,system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.behind{margin-top:3.5rem;border-top:3px double var(--line);padding-top:1.5rem;font-family:Inter,system-ui,sans-serif;font-size:.875rem;line-height:1.55}
+.behind h2{font-family:Inter,system-ui,sans-serif;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 1rem;color:var(--muted)}
+.behind .kv{display:grid;grid-template-columns:9rem 1fr;gap:.4rem 1rem;margin-bottom:1.25rem}
+.behind .kv div:nth-child(odd){color:var(--muted)}
+.behind .kv code{font-size:.8rem;background:var(--panel);padding:.1rem .35rem;border-radius:3px;word-break:break-all}
+.behind ol{padding-left:1.2rem;margin:0}
+.behind ol li{margin-bottom:.5rem}
+.behind .pass{display:inline-block;background:var(--panel-strong);padding:.15rem .5rem;border-radius:3px;margin:.15rem .25rem .15rem 0;font-size:.8rem}
+@media (max-width:520px){.behind .kv{grid-template-columns:1fr}.behind .kv div:nth-child(odd){margin-top:.4rem}}
+</style>
+<div class="wrap">
+<nav class="site"><b>Legal AI Guy</b><span>Working documents, explained</span></nav>
+<header class="art">
+<p class="crumb"><a href="#">Home</a> › <a href="#">Litigation documents</a> › Demand letter</p>
+<h1>Can AI Draft a Demand Letter, and How Do You Check It?</h1>
+<p class="meta"><span>Updated <time datetime="2026-10-27">27 October 2026</time></span><span>8 min read</span><span>US examples</span></p>
+<p class="lede">Yes. Give an AI tool the contract, the invoices and a clear instruction and it will return a usable first draft of a demand letter in under a minute. The draft is the cheap part. The letter earns its fee in the checking: every figure and date against your file, every statute and waiting period against the official text, and the tone against the rules on threats and false statements.</p>
+</header>
+<p>Below is what the letter must contain, the four ways AI drafts go wrong, what to feed the tool so most of them never appear, and the check to run before it goes out, with a worked example.</p>
+
+<h2><span class="n">01</span>What a demand letter has to contain</h2>
+<p>A demand letter sets out who you act for, what happened, why the recipient is liable, exactly what you want (an amount, an act, or a stop), the date by which you want it, and what follows if they do nothing. Its job is to make settlement look cheaper than the fight, and it often becomes an exhibit later, as evidence that your client acted reasonably before suing.</p>
+<p>For many claims the content is a matter of judgment. For some it is dictated by statute, and getting it wrong delays or defeats the suit. The ones an AI draft most often misses:</p>
+<div class="tblwrap"><table>
+<thead><tr><th>Claim</th><th>What the letter must contain</th><th>Wait before suing</th><th>If you skip it</th></tr></thead>
+<tbody>
+<tr><td>Consumer debt collection: FDCPA, <a href="https://www.law.cornell.edu/uscode/text/15/1692g">15 U.S.C. 1692g</a>, and <a href="https://www.consumerfinance.gov/rules-policy/regulations/1006/34/">Regulation F, 12 CFR 1006.34</a></td><td>Validation information: amount owed, itemised interest, fees, payments and credits, the creditor, and the 30-day dispute right; Model Form B-1 is the safe harbor</td><td>Collection stops if the consumer disputes within 30 days</td><td>Statutory liability</td></tr>
+<tr><td>Written warranty: Magnuson-Moss, <a href="https://www.law.cornell.edu/uscode/text/15/2310">15 U.S.C. 2310(e)</a></td><td>A reasonable opportunity to cure</td><td>None fixed</td><td>No suit under the Act</td></tr>
+<tr><td>Texas DTPA, <a href="https://texas.public.law/statutes/tex._bus._and_com._code_section_17.505">Bus. &amp; Com. Code 17.505</a></td><td>The specific complaint and the amount of economic damages, mental anguish damages and expenses including attorney's fees</td><td>60 days</td><td>Suit abates until 60 days after proper notice</td></tr>
+<tr><td>California CLRA, <a href="https://california.public.law/codes/ca_civ_code_section_1782">Civ. Code 1782</a></td><td>The specific section 1770 violations and a demand to correct, repair, replace or rectify; certified or registered mail, return receipt requested</td><td>30 days</td><td>No damages claim; a timely cure ends it</td></tr>
+<tr><td>Florida property insurance, <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0600-0699/0627/Sections/0627.70152.html">s. 627.70152</a></td><td>The alleged acts or omissions and an itemised presuit settlement demand, filed on the Department's form</td><td>10 business days</td><td>Dismissal without prejudice</td></tr>
+<tr><td>Florida civil theft, <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0700-0799/0772/Sections/0772.11.html">s. 772.11</a></td><td>A written demand for $200 or the treble damage amount</td><td>30 days</td><td>Payment in time buys a written release</td></tr>
+</tbody></table></div>
+<p class="note">Statutes get amended. Check the current text on the official site before relying on any row.</p>
+
+<h2><span class="n">02</span>Where AI drafts go wrong</h2>
+<div class="fail"><b>1. Invented authority</b><p>The published sanctions are for court filings, but the mechanism is the same in a letter: the tool produces a case name, a statute section or a quotation that does not exist or does not say that. In <a href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0.pdf">Mata v. Avianca</a> (S.D.N.Y. 2023) counsel filed non-existent opinions with fake quotes and paid $5,000. In <a href="https://www.ca5.uscourts.gov/opinions/pub/25/25-20086-CV0.pdf">Fletcher v. Experian</a> (5th Cir. Feb. 2026) counsel used AI to draft most of a reply brief, did not verify it, and was fined $2,500. In <a href="https://www.damiencharlotin.com/documents/3288/Mikka_Glenn_v._Absolute_Resolutions_Investments_United_States_09-10-2026.pdf">Glenn v. Absolute Resolutions</a> (M.D. Fla. Oct. 2026) a memorandum carried one non-existent case and one quotation the real case never contained. A <a href="https://www.damiencharlotin.com/hallucinations/">running database</a> lists 2,217 such decisions worldwide as of 25 October 2026. A demand letter with a fabricated statute goes to opposing counsel, who will look it up, and the letter's leverage dies there.</p></div>
+<div class="fail"><b>2. Wrong numbers and dates</b><p>The amount, the interest rate, the payment term and the deadline tend to come from your prompt rather than from the document, and are then stated with confidence. If the draft says 1.5% monthly interest, that figure has to be in the contract.</p></div>
+<div class="fail"><b>3. Tone that crosses an ethics line</b><p>A draft told to be "firm" will often threaten criminal charges or a bar complaint. <a href="https://www.calbar.ca.gov/Portals/0/documents/rules/Rules-of-Professional-Conduct.pdf">California Rule 3.10</a> prohibits threatening criminal, administrative or disciplinary charges to obtain an advantage in a civil dispute, and <a href="https://legalethicstexas.com/resources/rules/texas-disciplinary-rules-of-professional-conduct/respect-for-rights-of-third-persons/">Texas Rule 4.04(b)</a> is to the same effect. The ABA's position in Formal Opinion 92-363, <a href="https://www.ncbar.gov/for-lawyers/ethics-and-governing-rules/ethics-articles/when-may-a-lawyer-threaten-the-other-party-with-criminal-prosecution/">discussed by the North Carolina State Bar</a>, permits a reference to related criminal conduct under narrower conditions, so the answer depends on your state. Other lines a draft can cross: a false statement of material fact or law to a third person (<a href="https://dcbar.org/for-lawyers/legal-ethics/rules-of-professional-conduct/transactions-with-persons-other-than-clients/truthfulness-in-statements-to-others">Rule 4.1</a>), means with no substantial purpose other than to embarrass, delay or burden (<a href="https://dcbar.org/for-lawyers/legal-ethics/rules-of-professional-conduct/transactions-with-persons-other-than-clients/respect-for-rights-of-third-persons">Rule 4.4(a)</a>), and a threat to sue when the client has decided not to, which <a href="https://nysba.org/ethics-opinion-1228/">NYSBA Opinion 1228</a> treats as potential deceit under Rule 8.4(c).</p></div>
+<div class="fail"><b>4. Confidentiality on the way in</b><p><a href="https://thebarexaminer.ncbex.org/article/fall-2024/generative-artificial-intelligence-tools/">ABA Formal Opinion 512</a> (2024) requires the client's informed consent before information relating to the representation goes into a self-learning generative AI tool, and says boilerplate waivers are not enough. Know which kind of tool you are pasting into before you paste.</p></div>
+
+<h2><span class="n">03</span>What to give the AI</h2>
+<p>Most of the errors above are input errors. Give the tool:</p>
+<ul class="give">
+<li>The contract, policy or statute-driven notice form, as a file, not a summary.</li>
+<li>The invoices, ledger or damages calculation, as a file.</li>
+<li>The correspondence showing the demand was made before and ignored.</li>
+<li>The client's instruction: the exact remedy, the deadline, and whether suit is authorised.</li>
+<li>The jurisdiction and the governing-law clause.</li>
+<li>Two constraints in the prompt: "take every figure, date and term from the attached documents and cite the page or clause for each" and "cite no case or statute; write [AUTHORITY] where one belongs".</li>
+</ul>
+<p>Ask for a facts table first (party, obligation, breach, amount, date, source clause) and only then the letter. A draft built on a checked table is faster to review than a draft you have to reverse-engineer.</p>
+
+<h2><span class="n">04</span>The check, in order</h2>
+<ol class="check">
+<li><p><strong>Every figure and date to its source.</strong> Open the clause or invoice the draft relies on. Correct the draft, not the file.</p></li>
+<li><p><strong>Every [AUTHORITY] slot, and every citation the tool added anyway.</strong> Look the statute up on the official site and the case up in a case-law database. Delete anything you cannot find in sixty seconds.</p></li>
+<li><p><strong>Statutory content and waiting period.</strong> If the claim is in the table above or a similar state scheme, map each required element to a sentence in the letter, and diary the waiting period.</p></li>
+<li><p><strong>Delivery.</strong> Certified mail with return receipt where the statute says so; otherwise the method the contract's notice clause names.</p></li>
+<li><p><strong>Threats.</strong> Remove any reference to criminal, administrative or disciplinary charges unless your state's rule and the facts permit it. Confirm the client has authorised the suit you say you will file.</p></li>
+<li><p><strong>Statements of fact.</strong> Each one true, and each one you would be comfortable reading aloud at a deposition.</p></li>
+<li><p><strong>Settlement marking.</strong> Decide whether the letter is a compromise offer. <a href="https://www.law.cornell.edu/rules/fre/rule_408">Federal Rule of Evidence 408</a> bars compromise offers and statements made in compromise negotiations from proving the validity or amount of a disputed claim, but a bare demand for an admittedly owed sum is outside the rule, and the label at the top of the letter does not decide the question. Write the letter so you are content with either outcome.</p></li>
+<li><p><strong>Confidentiality.</strong> Confirm the tool's terms and the client's consent before the first upload, not after.</p></li>
+</ol>
+
+<h2><span class="n">05</span>Worked example</h2>
+<div class="example"><div class="tag">Fictional facts</div>
+<p>Your client, a design studio, is owed $48,500 on a services contract with 30-day payment terms, a late-interest clause at 1% per month, and a fee-shifting clause. Two reminder emails went unanswered.</p>
+<p>The AI draft, given the contract and the invoices, produced a serviceable letter with three problems. It stated interest "at 1.5% per month, the maximum permitted by law" (the contract says 1%, and the legal maximum was invented). It cited a state prompt-payment statute that does not apply to private contracts. And it closed with "we will also refer this matter to the district attorney for theft of services", which in several states is a disciplinary violation in itself and in every state is something the client had not asked for.</p>
+<p>The corrected letter: interest at the contractual 1% from day 31, with the clause quoted; no statute; a demand for $48,500 plus accrued interest within 14 days, sent by the method the contract names; and a statement that suit will follow with a claim for attorney's fees under the contract, because the client has authorised it. Twenty minutes, most of it reading the contract.</p></div>
+
+<section class="irys">
+<h2>Doing this in Irys</h2>
+<p>In <a href="https://irys.ai">Irys</a>, the contract, invoices and emails sit in the Matter, so Workbench drafts the letter from those files, and the Chat tab answers "what does clause 7 say about late payment" with the passage from your own document. In the Drafting Assistant, every edit the AI makes appears as a tracked change you accept or reject, so step 1 is a read of the redline. Where the draft relies on an authority, the output links to it, so you open it rather than search for it. Neither Irys nor any tool does step 2 for you: read the authorities yourself before you rely on them. The lawyer still reads the clause, confirms the statute on the official site, and signs.</p>
+<p class="disc">This site is published by the team behind Irys.</p>
+</section>
+
+<h2><span class="n">06</span>Questions lawyers ask</h2>
+<div class="faq">
+<details><summary>Is it ethical to use AI to draft a demand letter?</summary><p>Yes, within the ordinary rules. ABA Formal Opinion 512 frames it as a competence and confidentiality question: understand the tool, review the output to a degree that fits the task, and get informed consent before client information goes into a self-learning tool.</p></details>
+<details><summary>Does the client have to be told?</summary><p>Where the tool learns from inputs, Opinion 512 says informed consent is required and boilerplate waivers do not suffice. For a closed tool the consent question is narrower, but telling the client is rarely wrong.</p></details>
+<details><summary>Can the letter threaten criminal charges?</summary><p>In California and Texas, not to gain advantage in a civil matter. In states that follow ABA Formal Opinion 92-363, only where the criminal matter is related to the civil claim and the threat is well founded. Check your state's rule before any such sentence survives review.</p></details>
+<details><summary>Is a demand letter protected by Rule 408?</summary><p>Only if it is a compromise offer or a statement in compromise negotiations about a disputed claim. A demand for the full amount of an undisputed debt is not. Treat the letter as something the other side may read to a jury.</p></details>
+<details><summary>Which demand letters have statutory content rules?</summary><p>Debt collection under the FDCPA and Regulation F, Magnuson-Moss warranty claims, Texas DTPA, California CLRA, Florida property-insurance and civil-theft claims, and many other state consumer and notice statutes. Check the claim type before drafting, not after.</p></details>
+<details><summary>Has anyone been sanctioned for an AI-drafted demand letter?</summary><p>The published sanctions decisions to date involve court filings, not letters. The exposure for a letter runs through Rules 4.1 and 8.4(c), and through lost credibility with opposing counsel, which is the thing the letter was for.</p></details>
+</div>
+
+<h2><span class="n">07</span>Sources</h2>
+<p class="sources">15 U.S.C. 1692g (LII); 12 CFR 1006.34 (CFPB); 15 U.S.C. 2310 (LII); Tex. Bus. &amp; Com. Code 17.505; Cal. Civ. Code 1782; Fla. Stat. 627.70152 and 772.11 (Florida Legislature); Fed. R. Evid. 408 (LII); California Rules of Professional Conduct, Rules 3.10, 4.1, 8.4 (State Bar of California); Texas Disciplinary Rule 4.04; D.C. Rules 4.1 and 4.4; North Carolina State Bar on ABA Formal Op. 92-363; NYSBA Ethics Op. 1228; Mata v. Avianca, No. 22-cv-1461 (S.D.N.Y. June 22, 2023), ECF 54; Fletcher v. Experian, No. 25-20086 (5th Cir. Feb. 18, 2026); Glenn v. Absolute Resolutions Investments, No. 3:25-cv-198 (M.D. Fla. Oct. 9, 2026); Charlotin, AI Hallucination Cases database (25 Oct 2026); NCBE Bar Examiner on ABA Formal Op. 512 (Fall 2024); Stanford Law School Justice Innovation lab, demand letter report (Sept. 2025); LII Wex, "demand letter".</p>
+<p class="updated">Updated 27 October 2026. Reviewed against the sources listed above on that date.</p>
+
+<aside class="behind">
+<h2>Behind this page (not published)</h2>
+<div class="kv">
+<div>Title tag</div><div>Can AI Draft a Demand Letter, and How Do You Check It? (2026)</div>
+<div>Meta description</div><div>AI will draft a demand letter in a minute. Here is what it gets wrong (invented statutes, wrong figures, threats the rules forbid) and the eight-step check a lawyer runs before it goes out.</div>
+<div>Slug</div><div><code>can-ai-draft-a-demand-letter-how-to-check-it</code></div>
+<div>Schema</div><div>Article, FAQPage (6 questions), BreadcrumbList, dateModified 2026-10-27</div>
+<div>Cell</div><div>category 1a, artifact: demand letter, angle: can AI draft it and how to check, jurisdiction: none, Irys switch: on</div>
+<div>Capabilities used</div><div>Matter-aware drafting, Drafting Assistant tracked changes, Chat tab on own documents, source-linked output (each traced to a docs page)</div>
+<div>Checks</div><div><span class="pass">em dashes 0</span><span class="pass">vendor names 0</span><span class="pass">Irys-negative sentences 0</span><span class="pass">FAQ 6</span><span class="pass">outbound primary links 20</span><span class="pass">Irys links 1</span><span class="pass">answer in first 100 words</span></div>
+</div>
+<ol>
+<li><strong>Cell in.</strong> Artifact, angle, jurisdiction, Irys switch, and the capability rows the writer may use.</li>
+<li><strong>Research (Sonnet).</strong> Six fixed buckets: statutory content rules, ethics rules, evidence rule, documented AI failures, confidentiality, practitioner sources. A fact needs a loaded page; a snippet is not a source; vendor pages skipped; what would not load is listed so the writer cannot invent around it.</li>
+<li><strong>Write (Fable), template 1.</strong> Answer in the first 100 words, what the document must contain with a statute table, where AI goes wrong, what to give the AI, the check in order, worked example on fictional facts, one Irys section with one link and one disclosure line, FAQ of 5 to 7, sources, Updated line.</li>
+<li><strong>Checks.</strong> Claims guard (check, link, surface, flag; never verify or guarantee), no vendor names, no em dashes, no sentence with Irys as subject and a negative verb, every statute and case links to the loaded source, anything not loaded is absent or stated as unsourced.</li>
+<li><strong>Metadata.</strong> The block above.</li>
+</ol>
+</aside>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"Can AI Draft a Demand Letter, and How Do You Check It?","datePublished":"2026-10-27","dateModified":"2026-10-27","author":{"@type":"Organization","name":"Legal AI Guy"},"publisher":{"@type":"Organization","name":"Legal AI Guy"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is it ethical to use AI to draft a demand letter?","acceptedAnswer":{"@type":"Answer","text":"Yes, within the ordinary rules. ABA Formal Opinion 512 frames it as a competence and confidentiality question: understand the tool, review the output to a degree that fits the task, and get informed consent before client information goes into a self-learning tool."}},
+{"@type":"Question","name":"Does the client have to be told?","acceptedAnswer":{"@type":"Answer","text":"Where the tool learns from inputs, Opinion 512 says informed consent is required and boilerplate waivers do not suffice. For a closed tool the consent question is narrower, but telling the client is rarely wrong."}},
+{"@type":"Question","name":"Can the letter threaten criminal charges?","acceptedAnswer":{"@type":"Answer","text":"In California and Texas, not to gain advantage in a civil matter. In states that follow ABA Formal Opinion 92-363, only where the criminal matter is related to the civil claim and the threat is well founded. Check your state's rule before any such sentence survives review."}},
+{"@type":"Question","name":"Is a demand letter protected by Rule 408?","acceptedAnswer":{"@type":"Answer","text":"Only if it is a compromise offer or a statement in compromise negotiations about a disputed claim. A demand for the full amount of an undisputed debt is not. Treat the letter as something the other side may read to a jury."}},
+{"@type":"Question","name":"Which demand letters have statutory content rules?","acceptedAnswer":{"@type":"Answer","text":"Debt collection under the FDCPA and Regulation F, Magnuson-Moss warranty claims, Texas DTPA, California CLRA, Florida property-insurance and civil-theft claims, and many other state consumer and notice statutes. Check the claim type before drafting, not after."}},
+{"@type":"Question","name":"Has anyone been sanctioned for an AI-drafted demand letter?","acceptedAnswer":{"@type":"Answer","text":"The published sanctions decisions to date involve court filings, not letters. The exposure for a letter runs through Rules 4.1 and 8.4(c), and through lost credibility with opposing counsel, which is the thing the letter was for."}}
+]}]}
+</script>

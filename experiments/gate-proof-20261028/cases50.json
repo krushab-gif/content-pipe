@@ -1,0 +1,352 @@
+[
+{
+"i": 1,
+"focus": "United States",
+"q": null,
+"old_ok": false,
+"old_error": "ResearchError: Research was too thin to write an honest article as a practice claim: 0 verified source(s), need 2; 0 real-user signal(s), need 2. Topic was: Insufficient research notes provided"
+},
+{
+"i": 4,
+"focus": "United States",
+"q": "Do we need to do anything by January 1, 2027 for California's ADMT rules if we use an AI resume screener?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 2,
+"focus": "United Kingdom",
+"q": "What do we need to change in our policies and contracts before the new third-party harassment and 'all reasonable steps' duties start on 30 October 2026?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 3,
+"focus": "India",
+"q": "Do we need to update our vendor contracts for India's DPDP Act, and what does the law actually require them to contain?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 5,
+"focus": "United Kingdom",
+"q": "From 30 October 2026, what do we need to have in place to show we've taken 'all reasonable steps' to prevent sexual harassment and harassment by customers, clients and suppliers, and how do we check our existing documents?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 6,
+"focus": "India",
+"q": "Do we have to change our vendor and processor contracts for the DPDP Act, and what does the law actually require them to say?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 7,
+"focus": "United States",
+"q": null,
+"old_ok": false,
+"old_error": "ResearchError: Research was too thin to write an honest article as a legal_duty claim: no primary source, and this claim type rests on the primary text. Topic was: CMMC Phase 2 suspension and subcontr"
+},
+{
+"i": 8,
+"focus": "United Kingdom",
+"q": "Do all our directors and PSCs have to be ID-verified with Companies House by 18 November 2026, and what do we have to do before each company's next confirmation statement?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 10,
+"focus": "United States",
+"q": "Colorado replaced its AI Act. Do we need to do anything before January 1, 2027, and what do our vendor contracts and notices have to say?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 12,
+"focus": "India",
+"q": "Do we need to issue appointment letters to existing employees under the new Labour Codes?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 11,
+"focus": "United Kingdom",
+"q": "What is the Companies House identity verification deadline for existing directors and PSCs, what happens if we miss it, and how do we check every company in our group?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 13,
+"focus": "United States",
+"q": "We use an AI tool to screen or rank job applicants. Does Colorado's new ADMT law (SB 26-189) apply to us from 1 January 2027, and what notices, vendor-contract changes and records do we need in place?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 9,
+"focus": "India",
+"q": "Do we have to give every employee an appointment letter under the new Labour Codes, what must it contain, and have we missed the deadline?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 14,
+"focus": "United Kingdom",
+"q": "From 1 January 2027, can we still dismiss someone on probation without an unfair dismissal claim, and what do we need to change in our contracts and probation process?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 16,
+"focus": "United States",
+"q": "A customer asked for a share of our IEEPA tariff refund. Does our contract require us to pay it, and what do we do?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 15,
+"focus": "India",
+"q": "We're an IT/services company with 300+ employees. Do we have to adopt the Model Standing Orders 2026, and how do we check our HR policy and appointment terms against them?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 18,
+"focus": "India",
+"q": "Do we need certified standing orders under the Industrial Relations Code, or can we adopt the Model Standing Orders 2026? How do we check our existing HR handbook against them?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 17,
+"focus": "United Kingdom",
+"q": "Do we need to change our probation clauses and dismissal process before the unfair dismissal qualifying period drops to six months on 1 January 2027?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 19,
+"focus": "United States",
+"q": "Do our sign-on bonus, relocation and tuition/training repayment clauses have to change for New York's Trapped at Work Act (Dec 19, 2026) and California's stay-or-pay law (Jan 1, 2027)?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 20,
+"focus": "United Kingdom",
+"q": "We import steel, aluminium, cement or fertiliser. From 1 January 2027, are we or our supplier liable for UK CBAM, and what do we need to change in our supply contracts?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 22,
+"focus": "United States",
+"q": "Do we need to change how our California-licensed lawyers use AI before January 1, 2027 under SB 574, and how do we check our AI tools, AI policy and outside-counsel guidelines against it?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 21,
+"focus": "India",
+"q": "Our supplier contracts give 60 or 90 days to pay. Does the MSME 45-day rule override that, and what do we have to fix, report and disclose?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 24,
+"focus": "India",
+"q": "Do we have to restructure our salary structures and employment contracts for the Labour Codes' 50% wage rule, and what in our existing documents has to change?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 23,
+"focus": "United Kingdom",
+"q": "A union has sent us an access request under the new law. Do we have to respond, by when, and what must our response say?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 25,
+"focus": "United States",
+"q": null,
+"old_ok": false,
+"old_error": "ResearchError: Research was too thin to write an honest article as a practice claim: 0 verified source(s), need 2; 0 real-user signal(s), need 2. Topic was: Insufficient research notes"
+},
+{
+"i": 30,
+"focus": "India",
+"q": null,
+"old_ok": false,
+"old_error": "ResearchError: Research was too thin to write an honest article as a legal_duty claim: 0 verified source(s), need 2; no primary source, and this claim type rests on the primary text. Topic was: India "
+},
+{
+"i": 27,
+"focus": "India",
+"q": "We collected customer data before the DPDP duties start. Do we have to send existing customers a fresh notice or re-collect consent, and by when?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 26,
+"focus": "United Kingdom",
+"q": "Can we still fire and rehire staff to change their contracts, and when do the new Employment Rights Act restrictions start?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 28,
+"focus": "United States",
+"q": "What do we have to change before 25 November 2026 under the FCC's new TCPA opt-out rules?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 31,
+"focus": "United States",
+"q": "Does Louisiana's new Data Privacy Act apply to us from 1 January 2027, and what do we have to change in our privacy notice and vendor (processor) contracts before then?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 29,
+"focus": "United Kingdom",
+"q": "Do we have to give workers a written statement about their right to join a trade union from 1 January 2027, and what do we need to do before then?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 33,
+"focus": "India",
+"q": "Do we have to pay full and final settlement within 2 working days under the Labour Codes, and can we still deduct notice pay or wait for exit clearance?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 35,
+"focus": "United Kingdom",
+"q": "Do our 90-day supplier payment terms have to change under the Commercial Payments Bill, and what do we do with our existing contracts?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 34,
+"focus": "United States",
+"q": "Washington is banning non-competes in 2027. Do we have to do anything about our existing agreements, non-solicits and bonus clawbacks, and what notice do we have to send by when?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 32,
+"focus": "United Kingdom",
+"q": "Has the fire and rehire law been delayed to March 2027, and do we still need to add variation clauses to our contracts before 1 January 2027?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 36,
+"focus": "India",
+"q": "Do we have to pay gratuity to fixed-term employees after one year under the new Labour Codes, and what do we need to change in our fixed-term and 11-month contracts?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 37,
+"focus": "United States",
+"q": "Washington is banning noncompetes on June 30, 2027. Do our existing noncompete, non-solicit, bonus-repayment and equity clauses have to change, and do we have to send notices to current and former employees?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 40,
+"focus": "United States",
+"q": null,
+"old_ok": false,
+"old_error": "ResearchError: Research was too thin to write an honest article as a legal_duty claim: 0 verified source(s), need 2; no primary source, and this claim type rests on the primary text. Topic was: Insuff"
+},
+{
+"i": 38,
+"focus": "United Kingdom",
+"q": "Do the new UK subscription rules apply to our existing customers and sign-up flows from 1 January 2027, and what do we have to change in our terms, checkout, emails and cancellation journey?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 39,
+"focus": "India",
+"q": "Our contract says arbitration will be held in one city but gives the courts of another city exclusive jurisdiction. Which court has jurisdiction, and how do we check our existing contracts?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 42,
+"focus": "India",
+"q": "Under India's new OSH Code, can we still use contract labour, and what do we have to change in our contractor agreements?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 44,
+"focus": "United Kingdom",
+"q": "Do we have to check every case citation our AI tool gives us before filing, and what does the SRA's new AI warning notice expect our legal team to have in place?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 43,
+"focus": "United States",
+"q": "Do we have to amend our 401(k) plan by December 31, 2026 for SECURE 2.0, and which amendments are actually due that day?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 41,
+"focus": "United Kingdom",
+"q": "We sell auto-renewing subscriptions to UK consumers. What do our sign-up flow, terms, renewal emails and cancellation process have to change before 1 January 2027, and does it cover customers we already have?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 46,
+"focus": "United States",
+"q": "Does California's SB 690 kill the CIPA pen register lawsuit or demand letter we've received, and what do we do now?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 45,
+"focus": "India",
+"q": "When is the POSH annual report due, who do we file it with, and what else do we have to disclose?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 49,
+"focus": "United States",
+"q": "Can we use Otter or an AI notetaker on calls with clients and opposing counsel without everyone's consent?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 47,
+"focus": "United Kingdom",
+"q": "Do we have to do right to work checks on contractors, freelancers, agency and gig workers since 1 October 2026, and what do our supplier and subcontractor contracts now have to say?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 48,
+"focus": "India",
+"q": "We're laying off staff in India. Do the Industrial Relations Code's retrenchment rules apply to our employees, and what notices, payments and letters do we need?",
+"old_ok": true,
+"old_error": ""
+},
+{
+"i": 50,
+"focus": "United Kingdom",
+"q": "Which confidentiality clauses in our employment contracts and settlement agreements are void now or about to be void, and what do we need to change?",
+"old_ok": true,
+"old_error": ""
+}
+]

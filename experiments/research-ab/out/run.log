@@ -1,0 +1,6 @@
+t2-A: $0.417 1 calls 169s cr 766,536 cw 56,565 out 12,208 search 9 fetch 12 code 0.0s words 2529
+t3-A: $0.471 1 calls 274s cr 929,310 cw 61,418 out 13,193 search 9 fetch 12 code 0.0s words 2255
+t1-B: $1.037 1 calls 283s cr 2,734,381 cw 141,337 out 13,663 search 10 fetch 12 code 0.0s words 2390
+t2-B: $0.47 1 calls 295s cr 937,097 cw 60,842 out 13,010 search 11 fetch 12 code 0.0s words 2162
+t3-B: $0.34 1 calls 297s cr 476,721 cw 48,519 out 12,356 search 12 fetch 12 code 0.0s words 2095
+t1-A: $0.468 1 calls 385s cr 900,674 cw 64,475 out 12,666 search 11 fetch 10 code 0.0s words 2037

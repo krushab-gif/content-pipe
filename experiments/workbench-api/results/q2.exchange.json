@@ -1,0 +1,38 @@
+{
+ "header": "What does marking a letter 'without prejudice' do in English…",
+ "question": "What does marking a letter 'without prejudice' do in English litigation, and when does that protection not apply?",
+ "files": [],
+ "mode": "Standard",
+ "tasks": [
+  "Read the question and identify the governing rules",
+  "Searched the web for primary sources",
+  "Drafted the answer with citations"
+ ],
+ "elapsed": "0:14",
+ "answer": [
+  {
+   "type": "paragraph",
+   "text": "In England and Wales, marking a letter “without prejudice” is intended to protect genuine settlement negotiations. It generally means the letter—and admissions or concessions in it—cannot be put before the court to prove liability or the merits if settlement fails. The purpose is to let parties negotiate candidly. The label helps, but is not decisive: the communication must concern a real dispute and be a genuine attempt to settle it. CPR glossary, Unilever v P&G."
+  },
+  {
+   "type": "paragraph",
+   "text": "It does not protect a letter merely because it is labelled that way. Protection may not apply where:"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "there is no existing dispute or no genuine settlement negotiation;",
+    "both sides waive the protection;",
+    "the court needs the communications to decide whether a settlement was made, or sometimes to interpret/rectify that settlement;",
+    "the material proves serious, clear abuse—“unambiguous impropriety”—such as fraud, blackmail, perjury, threats or intimidation;",
+    "it is relied on to establish an estoppel, explain litigation delay, or prove a relevant fact such as a threat;",
+    "it says “without prejudice save as to costs”: normally withheld from the trial judge deciding liability, but may be shown after judgment when costs are decided. A CPR Part 36 offer is treated this way. CPR 36.16, Oceanbulk v TMT Asia."
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "It is a rule of admissibility/privilege, not a licence to make misleading allegations or improper threats."
+  }
+ ],
+ "file_card": null
+}

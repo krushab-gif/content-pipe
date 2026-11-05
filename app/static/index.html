@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irys content pipeline</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1>Irys content pipeline</h1>
+    <p class="target" id="target"></p>
+  </header>
+
+  <div id="config-banner" class="banner" role="alert" hidden></div>
+
+  <main class="layout">
+    <aside class="side">
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Generate articles</h2>
+        <form id="run-form" novalidate>
+          <div class="field" id="accounts-field" hidden>
+            <label>Irys accounts <span class="optional">(from the lab .env)</span> <span id="accounts-count" class="accounts-count"></span></label>
+            <div id="accounts" class="accounts"></div>
+            <p class="hint" id="accounts-hint"></p>
+          </div>
+          <div class="field" id="typed-toggle-field" hidden>
+            <label class="checkbox"><input id="use-typed" type="checkbox"> Also use an extra account I type in</label>
+            <p class="hint">Leave it unticked to run on the ticked .env accounts only.</p>
+          </div>
+          <div id="typed-account">
+            <div class="field">
+              <label for="username">Irys username <span class="optional" id="typed-optional" hidden>(extra account, optional)</span></label>
+              <input id="username" name="username" type="text" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="password">Irys password</label>
+              <input id="password" name="password" type="password" autocomplete="new-password">
+              <p class="hint" id="typed-hint">Use a test account only. The password stays in memory for this run and is never saved or logged. To run on several accounts, add IRYS_USERNAME_1 / IRYS_PASSWORD_1, IRYS_USERNAME_2 / ... to the lab .env and restart.</p>
+            </div>
+            <div class="field">
+              <label class="checkbox"><input id="show-passwords" type="checkbox"> Show password</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="count">Number of articles</label>
+            <input id="count" name="count" type="number" min="1" value="1" inputmode="numeric" required>
+            <p class="hint" id="count-hint"></p>
+          </div>
+          <div class="field">
+            <label for="topics">Suggested topics <span class="optional">(optional)</span></label>
+            <textarea id="topics" name="topics" rows="4" placeholder="One per line"></textarea>
+            <p class="hint">The agent researches each suggestion and may skip one that is not timely or practical.</p>
+          </div>
+          <div class="field">
+            <label class="checkbox"><input id="auto-publish" type="checkbox" checked> Publish each article to WordPress.com when it is ready</label>
+            <p class="hint" id="auto-publish-hint">Closing step of the run. Articles post one after another to the configured WordPress.com site.</p>
+          </div>
+          <div class="field" id="sites-field" hidden>
+            <label>WordPress sites <span class="optional">(articles go to them in turn)</span></label>
+            <div id="sites" class="accounts"></div>
+            <p class="hint" id="sites-hint"></p>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit" class="primary" id="submit">Generate</button>
+            <button type="button" class="secondary" id="check-login">Test login</button>
+          </div>
+        </form>
+
+        <div class="check" id="check" hidden>
+          <p class="check-message" id="check-message" role="status"></p>
+          <a id="check-link" href="#" target="_blank" rel="noopener" hidden>
+            <img id="check-shot" alt="What the pipeline sees after signing in">
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="history-title" class="history">
+        <h2 id="history-title">Previous runs</h2>
+        <ul id="history" class="history-list"></ul>
+        <p class="empty" id="history-empty">No runs yet.</p>
+      </section>
+    </aside>
+
+    <div class="main">
+      <section aria-labelledby="run-title" id="run-panel">
+        <div class="section-head">
+          <h2 id="run-title">Run</h2>
+          <button type="button" class="quiet" id="pause" hidden>Pause run</button>
+          <button type="button" class="quiet" id="cancel" hidden>Cancel run</button>
+          <button type="button" class="secondary small" id="retry" hidden>Retry failed articles</button>
+          <button type="button" class="secondary small" id="publish-remaining" hidden>Publish remaining</button>
+        </div>
+        <p class="run-stats" id="run-stats" hidden></p>
+        <p class="error" id="retry-error" hidden></p>
+        <p class="empty" id="run-empty">Nothing running. Set the number of articles and press Generate.</p>
+
+        <div id="run-body" hidden>
+          <p class="run-status" id="run-status" aria-live="polite"></p>
+          <ol class="stages" id="stages" aria-label="Progress of each article"></ol>
+          <div class="log" id="log" role="log" aria-live="off" tabindex="0" aria-label="Run log"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="results-title" id="results-panel">
+        <h2 id="results-title">Articles</h2>
+        <p class="empty" id="results-empty">Finished articles appear here with a preview and a download.</p>
+        <ul class="articles" id="articles"></ul>
+
+        <div class="desk" id="desk" hidden>
+          <div class="desk-bar">
+            <p id="desk-title"></p>
+            <div class="desk-actions">
+              <a class="link" id="desk-pdf" href="#" target="_blank" rel="noopener" hidden>Open as PDF</a>
+              <a class="button" id="desk-download" href="#">Download .docx</a>
+            </div>
+          </div>
+          <p class="notice" id="desk-notice" hidden>The preview could not be rendered for this article. The .docx download is unaffected.</p>
+          <div class="publish" id="publish">
+            <p class="publish-title">Publish</p>
+            <ul class="destinations" id="destinations"></ul>
+            <div class="publish-bar">
+              <button type="button" class="secondary" id="publish-go">Publish to WordPress.com</button>
+              <span class="publish-note" id="publish-note"></span>
+            </div>
+            <p class="error" id="publish-error" hidden></p>
+          </div>
+          <div class="pages" id="pages"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="account-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+      <h3 id="account-modal-title">An Irys account could not sign in</h3>
+      <p class="modal-why" id="account-modal-why"></p>
+      <p class="modal-rest" id="account-modal-rest"></p>
+      <div class="field">
+        <label for="fix-username">Account</label>
+        <input id="fix-username" type="text" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="fix-password">Password</label>
+        <input id="fix-password" type="password" autocomplete="current-password">
+        <label class="checkbox"><input id="fix-show" type="checkbox"> Show password</label>
+        <p class="hint">Used for this run only. It does not change the lab .env file, so correct that too if the saved password is the wrong one.</p>
+      </div>
+      <p class="form-error" id="fix-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="primary" id="fix-retry">Sign in and join the run</button>
+        <button type="button" class="secondary" id="fix-skip">Carry on without it</button>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

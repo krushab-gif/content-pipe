@@ -1,0 +1,21 @@
+name: irys-pipeline-lab2
+services:
+  pipeline:
+    build: .
+    env_file: .env
+    environment:
+      - PIPELINE_SOURCE=lab2   # tags ledger entries: lab1, lab2 and production are each distinguishable
+    init: true            # reaps stray browser processes
+    shm_size: "2gb"       # several Chromium browsers at once (one per Irys account); 64 MB default crashes one
+    ports:
+      # Bound to localhost on purpose: the form accepts login credentials,
+      # so it should not be reachable from other machines on the network.
+      - "127.0.0.1:8002:8000"
+    volumes:
+      - ./app:/srv/app          # the running code IS this folder, not a copy of it. Edits need a
+                                # restart (seconds) instead of a rebuild (minutes), and the container
+                                # can never silently drift behind what is on disk.
+      - ./output:/data/output   # generated .docx files, previews, screenshots, run logs
+      - ../irys-content-pipeline/state:/data/state  # SHARED with production: one topic ledger for both copies
+      - ./prompts:/srv/prompts:ro  # product-facts.md: your edits apply on the next run, no rebuild
+    restart: unless-stopped

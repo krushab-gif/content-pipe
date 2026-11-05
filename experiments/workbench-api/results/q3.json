@@ -1,0 +1,52 @@
+{
+  "base": "https://core.iqidis.ai/api/public/workbench/v1",
+  "started_utc": "2026-10-19T19:18:37Z",
+  "total_seconds": 7.1,
+  "kind": "text",
+  "question": "What is the practical difference between a warranty and an indemnity in a commercial contract?",
+  "tier": "balanced",
+  "call": {
+    "status": 200,
+    "seconds": 7.1,
+    "headers": {
+      "X-Workbench-Builtin-Tools": "on",
+      "X-Workbench-Capabilities-Used": "none",
+      "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+    },
+    "body": {
+      "id": "chatcmpl-8c8809b4-aaa9-4337-9213-2afd5a34efb3",
+      "object": "chat.completion",
+      "created": 1792437517,
+      "model": "balanced",
+      "system_fingerprint": "wb_e45c3ef3fe2b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "A warranty is a promise that a statement is true or that something will be done. If it is breached, the claimant usually must prove:\n\n- the warranty was false or breached;\n- they suffered loss; and\n- the loss was caused by the breach and is not too remote.\n\nDamages are generally assessed to put them in the position they would have been in had the warranty been true or performed.\n\nAn indemnity is an agreement to reimburse or hold the other party harmless for a defined loss or liability—often losses arising from third-party claims, tax liabilities, IP infringement, or regulatory penalties. In practice, it can be more claimant-friendly because the contract can specify reimbursement of the covered amount, potentially without the same causation/remoteness analysis that applies to ordinary damages claims.\n\nKey practical differences:\n\n| Issue | Warranty | Indemnity |\n|---|---|---|\n| Function | Allocates risk through a contractual promise | Allocates a specified financial liability |\n| What must be shown | Breach and recoverable loss | A loss/liability within the indemnity’s scope |\n| Damages rules | Usually ordinary contractual-damages principles | Primarily governed by the indemnity wording |\n| Third-party claims | May be harder to recover under a general warranty | Common purpose of an indemnity |\n| Drafting focus | Accuracy of statements and performance obligations | Trigger events, covered losses, exclusions, claims process, caps |\n\nThe label is not decisive: courts look at the clause’s actual wording. A well-drafted indemnity should define the trigger, covered losses (including defence costs if intended), claim-control procedure, exclusions, mitigation, duration, and whether any liability cap applies.",
+            "refusal": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 11535,
+        "completion_tokens": 344,
+        "total_tokens": 11879,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "workbench": {
+        "builtin_tools": true,
+        "capabilities_used": []
+      }
+    }
+  },
+  "text": "A warranty is a promise that a statement is true or that something will be done. If it is breached, the claimant usually must prove:\n\n- the warranty was false or breached;\n- they suffered loss; and\n- the loss was caused by the breach and is not too remote.\n\nDamages are generally assessed to put them in the position they would have been in had the warranty been true or performed.\n\nAn indemnity is an agreement to reimburse or hold the other party harmless for a defined loss or liability—often losses arising from third-party claims, tax liabilities, IP infringement, or regulatory penalties. In practice, it can be more claimant-friendly because the contract can specify reimbursement of the covered amount, potentially without the same causation/remoteness analysis that applies to ordinary damages claims.\n\nKey practical differences:\n\n| Issue | Warranty | Indemnity |\n|---|---|---|\n| Function | Allocates risk through a contractual promise | Allocates a specified financial liability |\n| What must be shown | Breach and recoverable loss | A loss/liability within the indemnity’s scope |\n| Damages rules | Usually ordinary contractual-damages principles | Primarily governed by the indemnity wording |\n| Third-party claims | May be harder to recover under a general warranty | Common purpose of an indemnity |\n| Drafting focus | Accuracy of statements and performance obligations | Trigger events, covered losses, exclusions, claims process, caps |\n\nThe label is not decisive: courts look at the clause’s actual wording. A well-drafted indemnity should define the trigger, covered losses (including defence costs if intended), claim-control procedure, exclusions, mitigation, duration, and whether any liability cap applies."
+}

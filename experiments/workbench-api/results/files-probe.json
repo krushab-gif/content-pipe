@@ -1,0 +1,1 @@
+{"probe":"GET /files after all sessions were deleted","status":200,"body":{"object":"list","data":[],"hasMore":false,"nextBefore":null},"note":"GET /openapi.json returned 404 (HTML). Session-generated files were not listed; download of generated Word files via API not tested."}

@@ -1,0 +1,3 @@
+t3-C: $0.576 1 calls 88s cr 688,364 cw 133,601 out 10,384 search 5 fetch 12 code 0.0s words 2451
+t2-C: $1.062 2 calls 100s cr 1,117,378 cw 209,607 out 11,179 search 9 fetch 10 code 0.0s words 2391
+t1-C: $0.831 1 calls 110s cr 855,537 cw 213,848 out 12,557 search 10 fetch 4 code 0.0s words 2795

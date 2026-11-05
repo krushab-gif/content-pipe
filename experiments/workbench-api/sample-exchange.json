@@ -1,0 +1,12 @@
+{"header": "Pre-filing citation check, Harbor Test v Example Co",
+ "question": "I am a litigation lawyer in India reviewing a draft set of written submissions before filing in a commercial suit. Attached are the draft written submissions and the two judgment copies I have collected. Please do a pre-filing citation check and produce a table with one row per authority cited.",
+ "files": ["draft-written-submissions-harbor-test-v-example-co.docx", "judgment-copy-northwind-test-traders-v-example-logistics.docx", "judgment-copy-lakeside-sample-finance-v-test-valley-constructions.docx"],
+ "mode": "Standard", "elapsed": "0:38",
+ "tasks": ["Read the draft submissions and list every authority cited", "Compare each pinpoint against the attached judgment copies", "Flag citations without an attached copy"],
+ "answer": [{"type": "paragraph", "text": "PLACEHOLDER. This is where the real Workbench API reply will go. Three authorities are cited in the draft; two have copies attached."},
+  {"type": "table", "rows": [["Authority as cited", "Pinpoint", "Copy attached", "Quote matches", "Issue"],
+    ["Northwind Test Traders v Example Logistics (2018)", "para 9", "Yes", "Yes", "Year cited as 2018; attached copy is dated 2017"],
+    ["Lakeside Sample Finance v Test Valley Constructions", "para 14", "Yes", "No", "Draft says 'mandatory'; judgment says 'directory' where there is actual knowledge"],
+    ["Orchid Test Holdings", "para 22", "No", "Cannot check", "No copy attached; 18% interest claim rests on it"]]},
+  {"type": "bullets", "items": ["Clause 9.4 of the agreement fixes interest at 12%, not the 18% claimed.", "Prayer total of Rs 45,00,000 does not match three invoices of Rs 14,00,000."]}],
+ "file_card": null}

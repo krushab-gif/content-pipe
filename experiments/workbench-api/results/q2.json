@@ -1,0 +1,54 @@
+{
+  "base": "https://core.iqidis.ai/api/public/workbench/v1",
+  "started_utc": "2026-10-19T19:18:23Z",
+  "total_seconds": 14.1,
+  "kind": "text",
+  "question": "What does marking a letter 'without prejudice' do in English litigation, and when does that protection not apply?",
+  "tier": "balanced",
+  "call": {
+    "status": 200,
+    "seconds": 14.1,
+    "headers": {
+      "X-Workbench-Builtin-Tools": "on",
+      "X-Workbench-Capabilities-Used": "web_search",
+      "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+    },
+    "body": {
+      "id": "chatcmpl-d168a53f-a615-44c7-8d5d-9609545d3456",
+      "object": "chat.completion",
+      "created": 1792437505,
+      "model": "balanced",
+      "system_fingerprint": "wb_e45c3ef3fe2b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "In England and Wales, marking a letter **“without prejudice”** is intended to protect genuine settlement negotiations. It generally means the letter—and admissions or concessions in it—cannot be put before the court to prove liability or the merits if settlement fails. The purpose is to let parties negotiate candidly. The label helps, but is not decisive: the communication must concern a real dispute and be a genuine attempt to settle it. [CPR glossary](https://www.gov.uk/guidance/civil-procedure-rules-glossary), [Unilever v P&G](https://www.bailii.org/ew/cases/EWCA/Civ/1999/3027.html).\n\nIt does **not** protect a letter merely because it is labelled that way. Protection may not apply where:\n\n- there is no existing dispute or no genuine settlement negotiation;\n- both sides waive the protection;\n- the court needs the communications to decide whether a settlement was made, or sometimes to interpret/rectify that settlement;\n- the material proves serious, clear abuse—“unambiguous impropriety”—such as fraud, blackmail, perjury, threats or intimidation;\n- it is relied on to establish an estoppel, explain litigation delay, or prove a relevant fact such as a threat;\n- it says **“without prejudice save as to costs”**: normally withheld from the trial judge deciding liability, but may be shown after judgment when costs are decided. A CPR Part 36 offer is treated this way. [CPR 36.16](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36), [Oceanbulk v TMT Asia](https://www.supremecourt.uk/cases/uksc-2010-0039).\n\nIt is a rule of admissibility/privilege, not a licence to make misleading allegations or improper threats.",
+            "refusal": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 57899,
+        "completion_tokens": 642,
+        "total_tokens": 58580,
+        "prompt_tokens_details": {
+          "cached_tokens": 31590
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 39
+        }
+      },
+      "workbench": {
+        "builtin_tools": true,
+        "capabilities_used": [
+          "web_search"
+        ]
+      }
+    }
+  },
+  "text": "In England and Wales, marking a letter **“without prejudice”** is intended to protect genuine settlement negotiations. It generally means the letter—and admissions or concessions in it—cannot be put before the court to prove liability or the merits if settlement fails. The purpose is to let parties negotiate candidly. The label helps, but is not decisive: the communication must concern a real dispute and be a genuine attempt to settle it. [CPR glossary](https://www.gov.uk/guidance/civil-procedure-rules-glossary), [Unilever v P&G](https://www.bailii.org/ew/cases/EWCA/Civ/1999/3027.html).\n\nIt does **not** protect a letter merely because it is labelled that way. Protection may not apply where:\n\n- there is no existing dispute or no genuine settlement negotiation;\n- both sides waive the protection;\n- the court needs the communications to decide whether a settlement was made, or sometimes to interpret/rectify that settlement;\n- the material proves serious, clear abuse—“unambiguous impropriety”—such as fraud, blackmail, perjury, threats or intimidation;\n- it is relied on to establish an estoppel, explain litigation delay, or prove a relevant fact such as a threat;\n- it says **“without prejudice save as to costs”**: normally withheld from the trial judge deciding liability, but may be shown after judgment when costs are decided. A CPR Part 36 offer is treated this way. [CPR 36.16](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part36), [Oceanbulk v TMT Asia](https://www.supremecourt.uk/cases/uksc-2010-0039).\n\nIt is a rule of admissibility/privilege, not a licence to make misleading allegations or improper threats."
+}

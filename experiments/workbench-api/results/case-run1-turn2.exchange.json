@@ -1,0 +1,30 @@
+{
+ "header": "Pre-filing citation check, Harbor Test v Example Co",
+ "question": "Turn this table into a one-page Word verification note for the responsible advocate, Jane Sample. List the open items that must be cleared before filing (missing judgments, mismatched quotations or citations, and unsupported propositions) with a column for who clears each item and a sign-off line. Keep it to one page.",
+ "files": [],
+ "mode": "Standard",
+ "tasks": [
+  "Reviewed the citation table from the previous answer",
+  "Listed open items with owners and sign-off",
+  "Drafted the one-page verification note"
+ ],
+ "elapsed": "0:32",
+ "answer": [
+  {
+   "type": "paragraph",
+   "text": "Created and verified as a single-page Word document:"
+  },
+  {
+   "type": "paragraph",
+   "text": "Download the pre-filing citation verification note"
+  },
+  {
+   "type": "paragraph",
+   "text": "Filename: pre-filing-citation-verification-note.docx"
+  }
+ ],
+ "file_card": {
+  "name": "pre-filing-citation-verification-note.docx",
+  "size": "38 KB"
+ }
+}

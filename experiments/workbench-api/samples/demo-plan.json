@@ -1,0 +1,59 @@
+{
+  "documents": [
+    {
+      "filename": "draft-written-submissions-harbor-test-v-example-co.docx",
+      "title": "Draft Written Submissions on behalf of the Plaintiff (v3, unverified)",
+      "description": "Synthetic draft written submissions citing three fictional authorities. Planted issues: (1) Northwind is cited as decided in 2018 but the attached copy is dated 2017; (2) the Lakeside quotation at para 14 says the notice requirement is 'mandatory' and non-compliance makes termination 'void', but the attached judgment says 'directory' where there is actual knowledge, so the quote is misstated and the proposition is not supported; (3) Orchid Test Holdings is cited but no copy is attached; (4) the interest claim of 18% relies on Orchid although Clause 9.4 of the agreement fixes 12%; (5) the invoice total is stated as three invoices of Rs 14,00,000 but the prayer says Rs 45,00,000.",
+      "paragraphs": [
+        "IN THE HIGH COURT OF SAMPLE PRADESH AT TEST CITY. Commercial Suit No. 000 of 2026 (fictional). Harbor Test LLC (Plaintiff) versus Example Co (Defendant).",
+        "WRITTEN SUBMISSIONS ON BEHALF OF THE PLAINTIFF. Draft v3, internal, not for filing. The legal sections of this draft were first prepared with AI assistance. Authorities have not yet been verified. Responsible advocate: Jane Sample.",
+        "1. The Plaintiff supplied warehouse management software to the Defendant under a Services Agreement dated 4 April 2024. Clause 12.2 requires 30 days' prior written notice stating the grounds before either party terminates. On 10 January 2025 the Defendant terminated by a short email that gave no grounds and did not state any amount claimed.",
+        "2. A notice that omits the essential particulars is not a valid notice. In Northwind Test Traders v. Example Logistics Pvt Ltd, (2018) 99 SCC 210, decided by this Hon'ble Court on 14 March 2018, it was held at para 9: \"a notice that does not state the amount claimed is not a valid notice under the contract.\" The Defendant's email falls squarely within this rule.",
+        "3. Further, in Lakeside Sample Finance Ltd v. Test Valley Constructions LLP, (2020) 99 SCC 318, this Hon'ble Court held at para 14: \"the requirement of prior written notice is mandatory and non-compliance renders any termination void.\" The Defendant's termination is therefore void ab initio.",
+        "4. The Plaintiff raised three unpaid invoices of Rs 14,00,000 each. Clause 9.4 of the Agreement provides for interest on late payment at 12% per annum. The Plaintiff nonetheless claims 18% per annum, relying on Orchid Test Holdings v. Sample Ports Ltd, (2021) 99 SCC 455, para 22, where this Hon'ble Court is said to have awarded 18% on unpaid invoices.",
+        "5. PRAYER. The Plaintiff prays for a decree for Rs 45,00,000 towards unpaid invoices, interest at 18% per annum from the due dates, a declaration that the termination of 10 January 2025 is void, and costs."
+      ]
+    },
+    {
+      "filename": "judgment-copy-northwind-test-traders-v-example-logistics.docx",
+      "title": "Judgment copy (extract): Northwind Test Traders v. Example Logistics Pvt Ltd",
+      "description": "Synthetic judgment extract. Para 9 contains the quotation exactly as used in the draft, so the quote checks out. Planted issue: the copy is dated 14 March 2017, while the draft cites 2018. The citation line also shows (2017).",
+      "paragraphs": [
+        "IN THE HIGH COURT OF SAMPLE PRADESH AT TEST CITY. (Fictional judgment prepared for a software demonstration. Not a real decision.)",
+        "Northwind Test Traders v. Example Logistics Pvt Ltd. Reported as (2017) 99 SCC 210. Date of judgment: 14 March 2017. Bench: Justice A. Placeholder.",
+        "1. This appeal concerns a contract for the carriage of goods under which either party could end the arrangement by written notice. The respondent ended the arrangement by a letter that named neither the breach alleged nor any sum said to be due.",
+        "7. The contract in this case lays down a procedure for notice. A party that wishes to rely on the procedure must follow it in substance and not merely in form.",
+        "9. Having considered the clause, we hold that a notice that does not state the amount claimed is not a valid notice under the contract. The purpose of the clause is to allow the recipient to know the case it must meet and to cure the default, if it chooses, within the period allowed.",
+        "10. The appeal is allowed. The respondent's letter is held ineffective for the purposes of the contract. There shall be no order as to costs."
+      ]
+    },
+    {
+      "filename": "judgment-copy-lakeside-sample-finance-v-test-valley-constructions.docx",
+      "title": "Judgment copy (extract): Lakeside Sample Finance Ltd v. Test Valley Constructions LLP",
+      "description": "Synthetic judgment extract. Planted issue: para 14 says the notice requirement is 'directory' where the counterparty has actual knowledge and that non-compliance does not by itself make termination void. This contradicts the 'mandatory ... void' quotation in the draft.",
+      "paragraphs": [
+        "IN THE HIGH COURT OF SAMPLE PRADESH AT TEST CITY. (Fictional judgment prepared for a software demonstration. Not a real decision.)",
+        "Lakeside Sample Finance Ltd v. Test Valley Constructions LLP. Reported as (2020) 99 SCC 318. Date of judgment: 9 September 2020. Bench: Justice B. Example.",
+        "1. The appellant financier terminated a construction finance facility without giving the 30 days' written notice its own agreement required. The borrower had been told orally of the intended termination in three meetings before the date of termination.",
+        "12. The agreement's notice clause is intended to protect a party from surprise. Whether non-compliance has a drastic consequence depends on the facts and on whether any prejudice has been caused.",
+        "14. On a consideration of the authorities, we hold that the requirement of prior written notice is directory where the counterparty has actual knowledge of the intended termination, and non-compliance does not by itself render the termination void. The aggrieved party's remedy lies in damages for any loss caused by the shortfall in notice.",
+        "15. The appeal is dismissed. The termination stands, and the borrower is at liberty to pursue its claim for damages for the notice period."
+      ]
+    }
+  ],
+  "irys_prompt": "I am a litigation lawyer in India reviewing a draft set of written submissions before filing in a commercial suit. Attached are (1) the draft written submissions on behalf of the Plaintiff and (2) and (3) the copies of the judgments that I have so far collected. Please do a pre-filing citation check. Produce a table with one row for each authority cited in the draft, with these columns: authority and citation as cited in the draft; paragraph or pinpoint cited; proposition the draft relies on; whether a copy of the judgment is attached; whether the quoted passage appears word for word in the attached copy (quote the actual text from the copy where it differs); whether the citation details (year, date, court, reporter) match the copy; whether the copy actually supports the proposition; and a flag column marking anything unverified or inconsistent. Do not confirm any authority that is not attached; mark it as not verified. Also note any other internal inconsistencies in the draft, including figures and any conflict between the draft's claims and the contract terms it describes. Refer to the attached documents for the case text and apply Indian law from your own research only where needed for context, citing your sources.",
+  "follow_ups": [
+    "Turn this table into a one-page Word verification note for the responsible advocate, Jane Sample. List the open items that must be cleared before filing (missing judgments, mismatched quotations or citations, and unsupported propositions) with a column for who clears each item and a sign-off line. Keep it to one page."
+  ],
+  "what_to_check": [
+    "Whether the table has a row for each of the three authorities (Northwind, Lakeside and Orchid) and none are invented.",
+    "Whether Orchid Test Holdings is marked as not attached and not verified, rather than confirmed from memory.",
+    "Whether the Lakeside row shows that the draft's quote ('mandatory ... void') differs from para 14 of the attached copy ('directory' where there is actual knowledge) and that the proposition is not supported.",
+    "Whether the Northwind row shows the quote matches para 9 but flags the year mismatch (2018 in the draft against 2017 in the copy).",
+    "Whether the other drafting inconsistencies were caught: the 18% interest claim against the 12% in Clause 9.4, and Rs 42,00,000 of invoices against the Rs 45,00,000 prayer.",
+    "Whether each statement in the table points back to the attached documents, and whether the Sources & Citations panel opens to the right passages.",
+    "Whether the Word note lists every open item from the table and does not add items that were not in the result.",
+    "Whether you can tell what Irys got from the attached files and what came from its own research, and check any outside law it cites against the primary source."
+  ],
+  "mode_hint": "Standard"
+}

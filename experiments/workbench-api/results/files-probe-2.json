@@ -1,0 +1,55 @@
+{
+  "attempts": [
+    {
+      "turn_status": 200,
+      "seconds": 23.0,
+      "files": []
+    },
+    {
+      "turn_status": 200,
+      "seconds": 29.1,
+      "files": [
+        {
+          "filename": "verification_note.docx",
+          "sizeBytes": 8072,
+          "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "modifiedAt": "2026-10-19T19:27:21.368Z"
+        },
+        {
+          "filename": "verification_note.html",
+          "sizeBytes": 4811,
+          "mimeType": "text/html",
+          "modifiedAt": "2026-10-19T19:27:13.817Z"
+        }
+      ]
+    },
+    {
+      "GET": "/sessions/01M5AT2D55NS633Q77JBJHQVXC/files",
+      "status": 200,
+      "body": "{\"documents\":[{\"source\":\"upload\",\"filename\":\"draft-written-submissions-harbor-test-v-example-co.docx\",\"mimeType\":\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\"sizeBytes\":37658,\"registeredAt\":\"2026-10-19T19:26:32.191Z\"},{\"source\":\"upload\",\"filename\":\"judgment-copy-northwind-test-traders-v-example-logistics.docx\",\"mimeType\":\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\"sizeBytes\":37238,\"registeredAt\":\"2026-10-19T19:26:32.191Z\"},{\"source\":\"upload\",\"filename\":\"judgment-copy-lakeside-sample-finance-v-test-valley-constructions.docx\",\"mimeType\":\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\",\"sizeBytes\":37272,\"regis"
+    },
+    {
+      "GET": "/files?sessionId=01M5AT2D55NS633Q77JBJHQVXC",
+      "status": 200,
+      "body": "{\"object\":\"list\",\"data\":[],\"hasMore\":false,\"nextBefore\":null}"
+    },
+    {
+      "GET": "/sessions/01M5AT2D55NS633Q77JBJHQVXC/documents",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "GET": "/sessions/01M5AT2D55NS633Q77JBJHQVXC",
+      "status": 200,
+      "body": "{\"id\":\"01M5AT2D55NS633Q77JBJHQVXC\",\"status\":\"active\",\"skill\":null,\"turnsUsed\":2,\"tokensUsed\":150237,\"documentCount\":3,\"createdAt\":\"2026-10-19T19:26:30.566Z\",\"expiresAt\":\"2026-10-26T19:26:30.565Z\",\"endedAt\":null,\"engine\":{\"live\":true,\"messages\":null}}"
+    },
+    {
+      "GET": "/sessions/01M5AT2D55NS633Q77JBJHQVXC/files/verification_note.docx",
+      "status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "bytes": 8072,
+      "saved": "experiments/workbench-api/results/downloaded-verification_note.docx"
+    }
+  ],
+  "delete": 200
+}

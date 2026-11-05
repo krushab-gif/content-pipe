@@ -1,0 +1,12 @@
+{
+  "irys_prompt": "I am a litigation lawyer in India reviewing a draft set of written submissions before filing in a commercial suit. Attached are (1) the draft written submissions on behalf of the Plaintiff and (2) and (3) the copies of the judgments that I have so far collected. Please do a pre-filing citation check. Produce a table with one row for each authority cited in the draft, with these columns: authority and citation as cited in the draft; paragraph or pinpoint cited; proposition the draft relies on; whether a copy of the judgment is attached; whether the quoted passage appears word for word in the attached copy (quote the actual text from the copy where it differs); whether the citation details (year, date, court, reporter) match the copy; whether the copy actually supports the proposition; and a flag column marking anything unverified or inconsistent. Do not confirm any authority that is not attached; mark it as not verified. Also note any other internal inconsistencies in the draft, including figures and any conflict between the draft's claims and the contract terms it describes. Refer to the attached documents for the case text and apply Indian law from your own research only where needed for context, citing your sources.",
+  "follow_ups": [
+    "Turn this table into a one-page Word verification note for the responsible advocate, Jane Sample. List the open items that must be cleared before filing (missing judgments, mismatched quotations or citations, and unsupported propositions) with a column for who clears each item and a sign-off line. Keep it to one page."
+  ],
+  "mode_hint": "Standard",
+  "files": [
+    "draft-written-submissions-harbor-test-v-example-co.docx",
+    "judgment-copy-northwind-test-traders-v-example-logistics.docx",
+    "judgment-copy-lakeside-sample-finance-v-test-valley-constructions.docx"
+  ]
+}

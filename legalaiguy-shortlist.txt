@@ -1,0 +1,12 @@
+contract review
+privilege log
+meet and confer
+deposition summary
+appellate brief
+discovery responses
+jury instructions
+motion to compel
+demand letter
+trial brief
+tolling agreement
+legal research

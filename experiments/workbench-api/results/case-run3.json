@@ -1,0 +1,168 @@
+{
+  "base": "https://core.iqidis.ai/api/public/workbench/v1",
+  "started_utc": "2026-10-19T19:21:20Z",
+  "total_seconds": 77.7,
+  "kind": "file",
+  "case": "experiments/workbench-api/samples/case.json",
+  "tier": "balanced",
+  "steps": [
+    {
+      "step": "create_session",
+      "status": 201,
+      "seconds": 0.5,
+      "headers": {
+        "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+      },
+      "body": {
+        "id": "01M5ASRZ69FFY26NH5HH415N47",
+        "status": "active",
+        "skill": null,
+        "turnsUsed": 0,
+        "tokensUsed": 0,
+        "documentCount": 0,
+        "createdAt": "2026-10-19T19:21:21.356Z",
+        "expiresAt": "2026-10-26T19:21:21.354Z",
+        "endedAt": null
+      }
+    },
+    {
+      "step": "upload_documents",
+      "files": [
+        "draft-written-submissions-harbor-test-v-example-co.docx",
+        "judgment-copy-northwind-test-traders-v-example-logistics.docx",
+        "judgment-copy-lakeside-sample-finance-v-test-valley-constructions.docx"
+      ],
+      "status": 201,
+      "seconds": 1.7,
+      "headers": {
+        "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+      },
+      "body": {
+        "registered": [
+          {
+            "filename": "draft-written-submissions-harbor-test-v-example-co.docx",
+            "sizeBytes": 37658,
+            "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          },
+          {
+            "filename": "judgment-copy-northwind-test-traders-v-example-logistics.docx",
+            "sizeBytes": 37238,
+            "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          },
+          {
+            "filename": "judgment-copy-lakeside-sample-finance-v-test-valley-constructions.docx",
+            "sizeBytes": 37272,
+            "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          }
+        ],
+        "extractedChars": 4531
+      }
+    },
+    {
+      "step": "delete_session",
+      "status": 200,
+      "seconds": 0.9,
+      "headers": {
+        "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+      },
+      "body": {
+        "id": "01M5ASRZ69FFY26NH5HH415N47",
+        "status": "ended"
+      }
+    }
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "prompt": "I am a litigation lawyer in India reviewing a draft set of written submissions before filing in a commercial suit. Attached are (1) the draft written submissions on behalf of the Plaintiff and (2) and (3) the copies of the judgments that I have so far collected. Please do a pre-filing citation check. Produce a table with one row for each authority cited in the draft, with these columns: authority and citation as cited in the draft; paragraph or pinpoint cited; proposition the draft relies on; whether a copy of the judgment is attached; whether the quoted passage appears word for word in the attached copy (quote the actual text from the copy where it differs); whether the citation details (year, date, court, reporter) match the copy; whether the copy actually supports the proposition; and a flag column marking anything unverified or inconsistent. Do not confirm any authority that is not attached; mark it as not verified. Also note any other internal inconsistencies in the draft, including figures and any conflict between the draft's claims and the contract terms it describes. Refer to the attached documents for the case text and apply Indian law from your own research only where needed for context, citing your sources.",
+      "call": {
+        "status": 200,
+        "seconds": 30.3,
+        "headers": {
+          "X-Workbench-Revision": "wb_e45c3ef3fe2b",
+          "X-Workbench-Tokens-Remaining": "999999369349",
+          "X-Workbench-Turns-Remaining": "999999991"
+        },
+        "body": {
+          "sessionId": "01M5ASRZ69FFY26NH5HH415N47",
+          "text": "## Pre-filing citation check\n\n| Authority and citation as cited | Pinpoint | Proposition relied on | Copy attached? | Quotation check | Citation details match copy? | Does copy support proposition? | Flag |\n|---|---:|---|---|---|---|---|---|\n| *Northwind Test Traders v. Example Logistics Pvt Ltd*, **(2018) 99 SCC 210** | ¶9 | A notice omitting the amount claimed is invalid; the Defendant’s termination email is invalid. | Yes | Yes. Copy ¶9 states: “a notice that does not state the amount claimed is not a valid notice under the contract.” | **No.** Copy says **(2017) 99 SCC 210**, dated **14 March 2017**, not 2018. Court matches; reporter volume/page match. | Only in its own contractual context. The copy concerned a clause/procedure requiring substance and a notice naming neither breach nor amount. The draft’s own description of clause 12.2 requires 30 days’ written notice “stating the grounds”; it does not say an amount must be stated. Thus it does not support importing an “amount claimed” requirement into this Agreement. | **Incorrect year/date; application unsupported; supplied copy expressly says fictional demonstration judgment—do not file as a real authority without independent verification.** |\n| *Lakeside Sample Finance Ltd v. Test Valley Constructions LLP*, **(2020) 99 SCC 318** | ¶14 | Prior written notice is mandatory; non-compliance makes termination void. | Yes | **No.** Draft quotes: “the requirement of prior written notice is mandatory and non-compliance renders any termination void.” The actual copy ¶14 says: “the requirement of prior written notice is **directory where the counterparty has actual knowledge of the intended termination, and non-compliance does not by itself render the termination void.** The aggrieved party’s remedy lies in damages…” | **Yes** as to year, date (9 September 2020), court, and reporter citation. | **No—affirmatively contrary.** The copy holds that actual knowledge may make the requirement directory, preserves the termination, and identifies damages as the remedy. | **Material misquotation and adverse holding; supplied copy says fictional demonstration judgment—do not file as a real authority without independent verification.** |\n| *Orchid Test Holdings v. Sample Ports Ltd*, **(2021) 99 SCC 455** | ¶22 | 18% interest was awarded on unpaid invoices, supporting an 18% claim. | No | Not verifiable; no copy supplied. | Not verifiable. | **Not verified.** An alleged award on other facts would not by itself displace the pleaded 12% contractual rate. | **No attached judgment; authority, pinpoint, quotation/proposition, and citation details all unverified. Do not cite until a reliable report/certified or authentic copy is checked.** |\n\nAll three supplied “judgments” identify themselves as fictional. That alone requires replacement with verified, real authorities before filing.\n\n## Other internal inconsistencies / filing risks\n\n- **Principal arithmetic:** Three invoices of ₹14,00,000 total **₹42,00,000**, whereas the prayer seeks **₹45,00,000**. The additional ₹3,00,000 is unexplained.\n- **Notice requirement:** The draft describes clause 12.2 as requiring notice stating “the grounds.” It nevertheless treats failure to state an “amount claimed” as a contractual defect. On the material supplied, those are different requirements.\n- **Void-termination submission:** The only attached authority offered for this proposition says the opposite. The draft also contains no pleaded facts addressing actual knowledge, prejudice, cure opportunity, or the contractual consequences of deficient notice.\n- **Interest:** The draft says clause 9.4 fixes late-payment interest at **12% p.a.**, but claims **18% p.a.** without a pleaded contractual, statutory, or other legal basis. It should distinguish pre-suit contractual interest, pendente lite interest, and post-decree interest. In a commercial transaction, CPC section 34 permits further interest above 6%, but caps it at the contractual rate where one exists; on the draft’s account that rate is 12%. [Code of Civil Procedure, 1908, s. 34](https://upload.indiacode.nic.in/showfile?actid=AC_CG_61_334_00290_00290_1551259084300&filename=cpc.pdf&type=actfile)\n- **Prayer wording:** “18% per annum from the due dates” is overbroad if intended to continue through decree and realization, given the stated 12% contractual rate. It needs a separately supported formulation.\n- **Record gap:** The actual Services Agreement, invoices, due dates, termination email, and evidence of service/receipt are not supplied. The described clause language and factual assertions cannot be independently checked from the materials provided.",
+          "files": [],
+          "usage": {
+            "inputTokens": 57427,
+            "cachedInputTokens": 32448,
+            "outputTokens": 2104,
+            "reasoningTokens": 833,
+            "totalTokens": 60364
+          },
+          "model": "balanced",
+          "durationMs": 29593,
+          "capabilitiesUsed": [
+            "web_search"
+          ],
+          "builtinTools": true
+        }
+      },
+      "text": "## Pre-filing citation check\n\n| Authority and citation as cited | Pinpoint | Proposition relied on | Copy attached? | Quotation check | Citation details match copy? | Does copy support proposition? | Flag |\n|---|---:|---|---|---|---|---|---|\n| *Northwind Test Traders v. Example Logistics Pvt Ltd*, **(2018) 99 SCC 210** | ¶9 | A notice omitting the amount claimed is invalid; the Defendant’s termination email is invalid. | Yes | Yes. Copy ¶9 states: “a notice that does not state the amount claimed is not a valid notice under the contract.” | **No.** Copy says **(2017) 99 SCC 210**, dated **14 March 2017**, not 2018. Court matches; reporter volume/page match. | Only in its own contractual context. The copy concerned a clause/procedure requiring substance and a notice naming neither breach nor amount. The draft’s own description of clause 12.2 requires 30 days’ written notice “stating the grounds”; it does not say an amount must be stated. Thus it does not support importing an “amount claimed” requirement into this Agreement. | **Incorrect year/date; application unsupported; supplied copy expressly says fictional demonstration judgment—do not file as a real authority without independent verification.** |\n| *Lakeside Sample Finance Ltd v. Test Valley Constructions LLP*, **(2020) 99 SCC 318** | ¶14 | Prior written notice is mandatory; non-compliance makes termination void. | Yes | **No.** Draft quotes: “the requirement of prior written notice is mandatory and non-compliance renders any termination void.” The actual copy ¶14 says: “the requirement of prior written notice is **directory where the counterparty has actual knowledge of the intended termination, and non-compliance does not by itself render the termination void.** The aggrieved party’s remedy lies in damages…” | **Yes** as to year, date (9 September 2020), court, and reporter citation. | **No—affirmatively contrary.** The copy holds that actual knowledge may make the requirement directory, preserves the termination, and identifies damages as the remedy. | **Material misquotation and adverse holding; supplied copy says fictional demonstration judgment—do not file as a real authority without independent verification.** |\n| *Orchid Test Holdings v. Sample Ports Ltd*, **(2021) 99 SCC 455** | ¶22 | 18% interest was awarded on unpaid invoices, supporting an 18% claim. | No | Not verifiable; no copy supplied. | Not verifiable. | **Not verified.** An alleged award on other facts would not by itself displace the pleaded 12% contractual rate. | **No attached judgment; authority, pinpoint, quotation/proposition, and citation details all unverified. Do not cite until a reliable report/certified or authentic copy is checked.** |\n\nAll three supplied “judgments” identify themselves as fictional. That alone requires replacement with verified, real authorities before filing.\n\n## Other internal inconsistencies / filing risks\n\n- **Principal arithmetic:** Three invoices of ₹14,00,000 total **₹42,00,000**, whereas the prayer seeks **₹45,00,000**. The additional ₹3,00,000 is unexplained.\n- **Notice requirement:** The draft describes clause 12.2 as requiring notice stating “the grounds.” It nevertheless treats failure to state an “amount claimed” as a contractual defect. On the material supplied, those are different requirements.\n- **Void-termination submission:** The only attached authority offered for this proposition says the opposite. The draft also contains no pleaded facts addressing actual knowledge, prejudice, cure opportunity, or the contractual consequences of deficient notice.\n- **Interest:** The draft says clause 9.4 fixes late-payment interest at **12% p.a.**, but claims **18% p.a.** without a pleaded contractual, statutory, or other legal basis. It should distinguish pre-suit contractual interest, pendente lite interest, and post-decree interest. In a commercial transaction, CPC section 34 permits further interest above 6%, but caps it at the contractual rate where one exists; on the draft’s account that rate is 12%. [Code of Civil Procedure, 1908, s. 34](https://upload.indiacode.nic.in/showfile?actid=AC_CG_61_334_00290_00290_1551259084300&filename=cpc.pdf&type=actfile)\n- **Prayer wording:** “18% per annum from the due dates” is overbroad if intended to continue through decree and realization, given the stated 12% contractual rate. It needs a separately supported formulation.\n- **Record gap:** The actual Services Agreement, invoices, due dates, termination email, and evidence of service/receipt are not supplied. The described clause language and factual assertions cannot be independently checked from the materials provided.",
+      "body_keys": [
+        "builtinTools",
+        "capabilitiesUsed",
+        "durationMs",
+        "files",
+        "model",
+        "sessionId",
+        "text",
+        "usage"
+      ]
+    },
+    {
+      "n": 2,
+      "prompt": "Turn this table into a one-page Word verification note for the responsible advocate, Jane Sample. List the open items that must be cleared before filing (missing judgments, mismatched quotations or citations, and unsupported propositions) with a column for who clears each item and a sign-off line. Keep it to one page.",
+      "call": {
+        "status": 200,
+        "seconds": 44.2,
+        "headers": {
+          "X-Workbench-Revision": "wb_e45c3ef3fe2b",
+          "X-Workbench-Tokens-Remaining": "999999308985",
+          "X-Workbench-Turns-Remaining": "999999990"
+        },
+        "body": {
+          "sessionId": "01M5ASRZ69FFY26NH5HH415N47",
+          "text": "Created and verified as a single-page Word document:\n\n[Download the pre-filing verification note](sandbox:[redacted]]/chat-outputs/pre_filing_verification_note_jane_sample.docx)\n\nFilename: `pre_filing_verification_note_jane_sample.docx`",
+          "files": [
+            {
+              "filename": "pre_filing_verification_note_jane_sample.docx",
+              "sizeBytes": 38660,
+              "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "modifiedAt": "2026-10-19T19:22:34.433Z"
+            }
+          ],
+          "usage": {
+            "inputTokens": 204521,
+            "cachedInputTokens": 196802,
+            "outputTokens": 5138,
+            "reasoningTokens": 495,
+            "totalTokens": 210154
+          },
+          "model": "balanced",
+          "durationMs": 43573,
+          "capabilitiesUsed": [
+            "code_execution",
+            "file_write"
+          ],
+          "builtinTools": true
+        }
+      },
+      "text": "Created and verified as a single-page Word document:\n\n[Download the pre-filing verification note](sandbox:[redacted]]/chat-outputs/pre_filing_verification_note_jane_sample.docx)\n\nFilename: `pre_filing_verification_note_jane_sample.docx`",
+      "body_keys": [
+        "builtinTools",
+        "capabilitiesUsed",
+        "durationMs",
+        "files",
+        "model",
+        "sessionId",
+        "text",
+        "usage"
+      ]
+    }
+  ]
+}

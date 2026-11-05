@@ -1,0 +1,54 @@
+{
+  "base": "https://core.iqidis.ai/api/public/workbench/v1",
+  "started_utc": "2026-10-19T19:18:44Z",
+  "total_seconds": 6.7,
+  "kind": "text",
+  "question": "In an Indian commercial suit, what does Order XI of the CPC as amended by the Commercial Courts Act require if a party wants to rely on documents it did not file with the plaint?",
+  "tier": "balanced",
+  "call": {
+    "status": 200,
+    "seconds": 6.7,
+    "headers": {
+      "X-Workbench-Builtin-Tools": "on",
+      "X-Workbench-Capabilities-Used": "web_search",
+      "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+    },
+    "body": {
+      "id": "chatcmpl-6a798fc1-977f-44df-81ca-3c895ba53869",
+      "object": "chat.completion",
+      "created": 1792437524,
+      "model": "balanced",
+      "system_fingerprint": "wb_e45c3ef3fe2b",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Order XI Rule 1 requires a plaintiff in a commercial suit to disclose and file, with the plaint, a list and copies of all documents in its possession, power, control or custody that pertain to the suit—including adverse documents.\n\nFor a document that was available but not filed with the plaint, the plaintiff cannot rely on it unless the Court grants leave. Leave is available only if the plaintiff establishes a reasonable cause for the earlier non-disclosure. This is the specific rule in Order XI Rule 1(5). [Commercial Courts Act, 2015](https://thc.nic.in/Central%20Governmental%20Acts/Commercial%20Courts%20Act%2C%202015.pdf)\n\nThere is a limited urgent-filing route under Rule 1(4): the plaintiff may seek leave and, if granted, file additional documents within 30 days of filing the suit, accompanied by the prescribed sworn declaration. Documents used solely for cross-examination, to answer a case newly set up by the defendant, or merely to refresh a witness’s memory are excepted.",
+            "refusal": null
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 29266,
+        "completion_tokens": 362,
+        "total_tokens": 29654,
+        "prompt_tokens_details": {
+          "cached_tokens": 11558
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 26
+        }
+      },
+      "workbench": {
+        "builtin_tools": true,
+        "capabilities_used": [
+          "web_search"
+        ]
+      }
+    }
+  },
+  "text": "Order XI Rule 1 requires a plaintiff in a commercial suit to disclose and file, with the plaint, a list and copies of all documents in its possession, power, control or custody that pertain to the suit—including adverse documents.\n\nFor a document that was available but not filed with the plaint, the plaintiff cannot rely on it unless the Court grants leave. Leave is available only if the plaintiff establishes a reasonable cause for the earlier non-disclosure. This is the specific rule in Order XI Rule 1(5). [Commercial Courts Act, 2015](https://thc.nic.in/Central%20Governmental%20Acts/Commercial%20Courts%20Act%2C%202015.pdf)\n\nThere is a limited urgent-filing route under Rule 1(4): the plaintiff may seek leave and, if granted, file additional documents within 30 days of filing the suit, accompanied by the prescribed sworn declaration. Documents used solely for cross-examination, to answer a case newly set up by the defendant, or merely to refresh a witness’s memory are excepted."
+}

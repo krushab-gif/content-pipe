@@ -1,0 +1,63 @@
+Second Keyword Planner pass. Practitioner work products only.
+Same settings: Discover new keywords > Start with keywords, United States, English.
+Run each block separately (10 seeds max per run).
+
+--- BATCH 5 ---
+motion to compel
+motion for summary judgment
+motion in limine
+meet and confer letter
+demand letter
+protective order
+scheduling order
+notice of appeal
+proof of service
+certificate of service
+
+--- BATCH 6 ---
+request for production
+requests for admission
+notice of deposition
+deposition notice
+exhibit list
+witness list
+jury instructions
+affidavit
+declaration
+verified complaint
+
+--- BATCH 7 ---
+engagement letter
+retainer agreement
+conflict check
+closing binder
+settlement agreement
+tolling agreement
+stipulation
+answer to complaint
+counterclaim
+third party complaint
+
+--- BATCH 8 ---
+document production
+privilege review
+redaction log
+clawback agreement
+litigation hold
+preservation letter
+discovery plan
+rule 26 disclosures
+expert report
+chronology of events
+
+--- BATCH 9 ---
+case chronology
+fact pattern summary
+issue list
+deposition outline
+cross examination outline
+trial brief
+appellate brief
+record on appeal
+table of authorities
+citation check

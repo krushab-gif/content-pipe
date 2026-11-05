@@ -1,0 +1,98 @@
+{
+  "base": "https://core.iqidis.ai/api/public/workbench/v1",
+  "started_utc": "2026-10-19T19:24:05Z",
+  "total_seconds": 0.7,
+  "status": 200,
+  "seconds": 0.7,
+  "headers": {
+    "X-Workbench-Revision": "wb_e45c3ef3fe2b"
+  },
+  "body": {
+    "key": {
+      "sessions": {
+        "used": 4,
+        "limit": 1000000000,
+        "remaining": 999999996
+      },
+      "turns": {
+        "used": 12,
+        "limit": 1000000000,
+        "remaining": 999999988
+      },
+      "tokens": {
+        "used": 1112096,
+        "limit": 1000000000000,
+        "remaining": 999998887904
+      },
+      "concurrentTurns": {
+        "limit": 1000
+      }
+    },
+    "endUser": {
+      "sessions": {
+        "used": 4,
+        "limit": 1000000000,
+        "remaining": 999999996
+      },
+      "turns": {
+        "used": 12,
+        "limit": 1000000000,
+        "remaining": 999999988
+      }
+    },
+    "spend": {
+      "today": {
+        "turns": 12,
+        "completedTurns": 12,
+        "failedTurns": 0,
+        "inputTokens": 1079911,
+        "cachedInputTokens": 896677,
+        "outputTokens": 26637,
+        "reasoningTokens": 5548,
+        "costUsd": null,
+        "avgDurationMs": 26497,
+        "avgTimeToFirstTokenMs": 21137
+      },
+      "monthToDate": {
+        "turns": 12,
+        "completedTurns": 12,
+        "failedTurns": 0,
+        "inputTokens": 1079911,
+        "cachedInputTokens": 896677,
+        "outputTokens": 26637,
+        "reasoningTokens": 5548,
+        "costUsd": null,
+        "avgDurationMs": 26497,
+        "avgTimeToFirstTokenMs": 21137
+      }
+    },
+    "limits": {
+      "documents": {
+        "filesPerSession": 100000,
+        "bytesPerFile": 1073741824,
+        "textCharsPerSession": 1000000000,
+        "requestsPerSession": 1000000000,
+        "multipartBodyBytes": 4194304
+      },
+      "files": {
+        "maxBytes": 536870912,
+        "filesPerBatch": 100,
+        "filesPerSession": 10000,
+        "filesPerEndUser": 20000,
+        "filesPerDay": 10000,
+        "maxTextChars": 2000000,
+        "inlineCharsPerTurn": 400000,
+        "retentionDays": 30
+      },
+      "requests": {
+        "maxJsonBodyBytes": 4194304,
+        "maxMessageChars": 100000,
+        "maxSkills": 5,
+        "maxSkillChars": 100000,
+        "turnTimeoutMs": 600000
+      }
+    },
+    "pricing": [],
+    "resetsAt": "2026-10-20T00:00:00.000Z"
+  }
+}

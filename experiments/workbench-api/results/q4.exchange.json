@@ -1,0 +1,27 @@
+{
+ "header": "In an Indian commercial suit, what does Order XI of the CPC …",
+ "question": "In an Indian commercial suit, what does Order XI of the CPC as amended by the Commercial Courts Act require if a party wants to rely on documents it did not file with the plaint?",
+ "files": [],
+ "mode": "Standard",
+ "tasks": [
+  "Read the question and identify the governing rules",
+  "Searched the web for primary sources",
+  "Drafted the answer with citations"
+ ],
+ "elapsed": "0:07",
+ "answer": [
+  {
+   "type": "paragraph",
+   "text": "Order XI Rule 1 requires a plaintiff in a commercial suit to disclose and file, with the plaint, a list and copies of all documents in its possession, power, control or custody that pertain to the suit—including adverse documents."
+  },
+  {
+   "type": "paragraph",
+   "text": "For a document that was available but not filed with the plaint, the plaintiff cannot rely on it unless the Court grants leave. Leave is available only if the plaintiff establishes a reasonable cause for the earlier non-disclosure. This is the specific rule in Order XI Rule 1(5). Commercial Courts Act, 2015"
+  },
+  {
+   "type": "paragraph",
+   "text": "There is a limited urgent-filing route under Rule 1(4): the plaintiff may seek leave and, if granted, file additional documents within 30 days of filing the suit, accompanied by the prescribed sworn declaration. Documents used solely for cross-examination, to answer a case newly set up by the defendant, or merely to refresh a witness’s memory are excepted."
+  }
+ ],
+ "file_card": null
+}

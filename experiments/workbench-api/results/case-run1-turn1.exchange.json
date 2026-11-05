@@ -1,0 +1,88 @@
+{
+ "header": "Pre-filing citation check, Harbor Test v Example Co",
+ "question": "I am a litigation lawyer in India reviewing a draft set of written submissions before filing in a commercial suit. Attached are (1) the draft written submissions on behalf of the Plaintiff and (2) and (3) the copies of the judgments that I have so far collected. Please do a pre-filing citation check. Produce a table with one row for each authority cited in the draft, with these columns: authority and citation as cited in the draft; paragraph or pinpoint cited; proposition the draft relies on; whether a copy of the judgment is attached; whether the quoted passage appears word for word in the attached copy (quote the actual text from the copy where it differs); whether the citation details (year, date, court, reporter) match the copy; whether the copy actually supports the proposition; and a flag column marking anything unverified or inconsistent. Do not confirm any authority that is not attached; mark it as not verified. Also note any other internal inconsistencies in the draft, including figures and any conflict between the draft's claims and the contract terms it describes. Refer to the attached documents for the case text and apply Indian law from your own research only where needed for context, citing your sources.",
+ "files": [
+  "draft-written-submissions-harbor-test-v-example-co.docx",
+  "judgment-copy-northwind-test-traders-v-example-logistics.docx",
+  "judgment-copy-lakeside-sample-finance-v-test-valley-constructions.docx"
+ ],
+ "mode": "Standard",
+ "tasks": [
+  "Read the draft submissions and list every authority cited",
+  "Compared each quotation and citation against the attached copies",
+  "Researched Indian law for context",
+  "Flagged unverified authorities and internal inconsistencies"
+ ],
+ "elapsed": "0:30",
+ "answer": [
+  {
+   "type": "heading",
+   "text": "Pre-filing citation check"
+  },
+  {
+   "type": "table",
+   "rows": [
+    [
+     "Authority and citation as cited in draft",
+     "Paragraph / pinpoint cited",
+     "Proposition relied on",
+     "Copy attached?",
+     "Quotation matches attached copy word for word?",
+     "Citation details match the copy?",
+     "Does the copy support the proposition?",
+     "Flag"
+    ],
+    [
+     "Northwind Test Traders v. Example Logistics Pvt Ltd, (2018) 99 SCC 210",
+     "¶9",
+     "A notice omitting essential particulars, including the amount claimed, is invalid; Defendant’s email is therefore invalid.",
+     "Yes",
+     "Yes, for the quoted sentence: “a notice that does not state the amount claimed is not a valid notice under the contract.”",
+     "No. Attached copy is reported as (2017) 99 SCC 210, dated 14 March 2017, not 2018. The court description matches the supplied copy.",
+     "Only partially. ¶9 supports the proposition under the notice clause in that case. But the draft’s description of clause 12.2 requires 30 days’ written notice “stating the grounds”; it does not say that an amount claimed must be stated. The case copy therefore does not establish that absence of an amount invalidates notice under clause 12.2 as described.",
+     "Incorrect year and judgment date; contractual mismatch; supplied judgment expressly says it is fictional and not a real decision."
+    ],
+    [
+     "Lakeside Sample Finance Ltd v. Test Valley Constructions LLP, (2020) 99 SCC 318",
+     "¶14",
+     "Prior written notice is mandatory and non-compliance makes termination void.",
+     "Yes",
+     "No. The draft reverses the holding. The attached ¶14 states: “the requirement of prior written notice is directory where the counterparty has actual knowledge of the intended termination, and non-compliance does not by itself render the termination void. The aggrieved party's remedy lies in damages for any loss caused by the shortfall in notice.”",
+     "Partly. The year, reporter and court match the supplied copy. The draft does not give a judgment date; the copy gives 9 September 2020.",
+     "No. It contradicts the proposition advanced. It treats the effect of notice non-compliance as fact- and prejudice-dependent and, in the stated circumstances, preserves termination while allowing a damages claim.",
+     "Material misquotation / reversal of ratio; fictional supplied judgment, not externally verified."
+    ],
+    [
+     "Orchid Test Holdings v. Sample Ports Ltd, (2021) 99 SCC 455",
+     "¶22",
+     "18% interest was awarded on unpaid invoices, supporting the Plaintiff’s claim for 18%.",
+     "No",
+     "Not verifiable—no copy supplied.",
+     "Not verified.",
+     "Not verified. No conclusion should be drawn about the holding, paragraph, court, report citation, or applicability.",
+     "Do not cite or rely on it without obtaining and verifying the judgment."
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "All supplied judgment copies expressly identify themselves as fictional software-demonstration decisions. They may be useful for checking this draft against its source text, but should not be treated as verified, citable Indian authorities for filing."
+  },
+  {
+   "type": "heading",
+   "text": "Other internal issues"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Principal arithmetic: three invoices of ₹14,00,000 total ₹42,00,000, not ₹45,00,000. The prayer nevertheless seeks ₹45,00,000 “towards unpaid invoices.” If ₹3,00,000 is intended as accrued interest, it should be separately pleaded, calculated, and not described as invoice principal.",
+    "Interest conflict: the draft says clause 9.4 fixes late-payment interest at 12% p.a., but claims 18% p.a. without identifying a contractual amendment, statutory basis, trade usage, or other legal basis. For a commercial transaction, section 34 CPC permits post-decree interest above 6%, but caps it at the contractual rate where a contractual rate exists; on the described facts, that points to 12%, not 18%. Code of Civil Procedure, 1908, s. 34",
+    "Interest particulars: the draft gives no invoice due dates, calculation date, accrued amount, or split between pre-suit, pendente lite, and future interest. In commercial suits, pleadings seeking interest must state the basis, rate, period, total amount to the calculation date, and daily accrual thereafter. Commercial Courts Act amendment text on India Code",
+    "Notice theory does not track pleaded clause: clause 12.2 is described as requiring 30 days’ prior written notice stating grounds. The strongest pleaded defects are therefore: no 30-day prior notice and no stated grounds. The claimed omission of an “amount” is not tied to the clause as described.",
+    "Remedy theory requires revision: the Lakeside copy directly undermines a categorical declaration that termination is “void ab initio.” On its own terms, it suggests damages for notice shortfall may be the remedy, subject to actual knowledge, prejudice, and the precise wording of the agreement.",
+    "Unsupported factual leap: the draft says the 10 January email “gave no grounds and did not state any amount claimed,” but does not state whether the email gave immediate effect, whether any earlier written notice existed, or whether the Defendant had actual notice. Those facts matter even on the draft’s own cited material."
+   ]
+  }
+ ],
+ "file_card": null
+}
