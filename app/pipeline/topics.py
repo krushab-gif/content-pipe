@@ -19,7 +19,7 @@ import math
 from datetime import date
 from typing import Any
 
-from . import demand, parts
+from . import demand, flavours, parts
 from .agents import STR, _arr, _obj, _read, _system
 from .ledger import JURISDICTIONS
 from .llm import LLM
@@ -42,10 +42,11 @@ CANDIDATES_SCHEMA = _obj(
     }
 )
 
-async def _demand_blocks(jurisdictions: list[str]) -> str:
-    """One block per jurisdiction. demand.collect caches, so repeats cost nothing."""
+async def _demand_blocks(jurisdictions: list[str], area: str | None = None) -> str:
+    """One block per jurisdiction. demand.collect caches, so repeats cost nothing. `area` ranks the questions for a
+    sector run (its flavour key is a demand.AREA_WORDS entry)."""
     wanted = list(dict.fromkeys(jurisdictions))
-    collected = await asyncio.gather(*(demand.collect(jurisdiction=j) for j in wanted), return_exceptions=True)
+    collected = await asyncio.gather(*(demand.collect(jurisdiction=j, area=area) for j in wanted), return_exceptions=True)
     blocks = []
     for jurisdiction, result in zip(wanted, collected):
         if isinstance(result, BaseException):
@@ -108,23 +109,30 @@ def _assign(
 
 
 async def propose(
-    llm: LLM, *, slots: list[tuple[int, str]], covered: list[dict[str, Any]], store: parts.Store | None = None
+    llm: LLM, *, slots: list[tuple[int, str]], covered: list[dict[str, Any]], store: parts.Store | None = None,
+    flavour: flavours.Flavour | None = None,
 ) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]], list[str]]:
     """Choose a question for every slot of this run at once.
 
     `slots` is [(article index, fallback jurisdiction)] in article order, as planned by Ledger.plan_focus. The
     fallback is what an article keeps if no candidate reaches it; a chosen candidate carries its own jurisdiction.
-    `covered` is the ledger's covered entries; `store` holds their parts (see `parts`), None in a stack without one.
+    `covered` is the ledger's covered entries (every flavour's: a question is never repeated whichever run wrote
+    it); `store` holds their parts (see `parts`), None in a stack without one. `flavour` names the run's sector
+    (default: the general run); the sector's rules reach the model through topic-pre-pass.md's tokens, filled by
+    `_read` for the flavour current in this context, which the caller sets.
     Returns (candidate per article index, reserve candidates, notes about what was dropped).
     """
     if not slots:
         return {}, [], []
+    flavour = flavour or flavours.get()
     spares = max(1, math.ceil(RESERVE_SHARE * len(slots)))
     user = (
         f"Today is {date.today().isoformat()}.\n\n"
-        f"THIS RUN: {len(slots)} articles, researched in parallel, numbered in order.\n\n"
+        f"THIS RUN: {len(slots)} articles, researched in parallel, numbered in order."
+        + ("" if flavour.default else f" This is the {flavour.label} run: every candidate is for {flavour.reader}.")
+        + "\n\n"
         f"After the last article, propose {spares} spare candidate(s) as the reserve.\n\n"
-        + await _demand_blocks(list(JURISDICTIONS))
+        + await _demand_blocks(list(JURISDICTIONS), area=None if flavour.default else flavour.key)
         + "\n\nALREADY COVERED (do not repeat, in any jurisdiction):\n"
         + ("\n".join(f"- {covered_line(e)}" for e in covered) if covered else "- nothing yet")
     )

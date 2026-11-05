@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable
 
 from ..config import Settings
-from . import agents
+from . import agents, flavours
 from .chat import AccountLimited, ChatConfig, ChatFailed, ChatWatcher
 from .demo import LIMITS as FINISH_LIMITS, DemoError, finish_by_code
 from .ledger import Ledger
@@ -61,6 +61,7 @@ class ArticleContext:
     covered: list[str] = field(default_factory=list)  # topics already written in this run
     focus: str | None = None  # jurisdiction planned for this article (parallel runs decide up front)
     area: str | None = None  # practice area, when a run has more articles than jurisdictions
+    flavour: str = "default"  # the run's sector (flavours.KEYS); sets the reader and what questions may be picked
     reserve: list[dict[str, str]] = field(default_factory=list)  # spare pre-pass candidates {question, jurisdiction}, shared by the run; popped on a retry
     compose_lock: asyncio.Lock | None = None  # one article at a time in the shared Irys prompt box
     demo_slots: asyncio.Semaphore | None = None  # caps concurrent Irys demos on the shared test account
@@ -173,6 +174,10 @@ async def run_article(ctx: ArticleContext) -> ArticleResult:
     where = f"Article {ctx.index} of {ctx.total}"
     work = ctx.run_dir / "work"
     ledger = Ledger(ctx.settings.state_dir)
+    # Every prompt this article loads is filled for its flavour. Each article is its own task, so this never
+    # reaches another article (see flavours.current).
+    flavours.current.set(ctx.flavour)
+    flavour = flavours.get(ctx.flavour)
 
     def reuse(stage: str, what: str) -> None:
         ctx.set_stage(stage)
@@ -196,12 +201,12 @@ async def run_article(ctx: ArticleContext) -> ArticleResult:
             try:
                 brief, notes = await agents.research(
                     ctx.llm, suggested=ctx.suggested_topic if attempt == 1 else (spare or {}).get("question"),
-                    covered=ctx.covered + ledger.covered() + avoid, jurisdiction=focus, area=ctx.area,
+                    covered=ctx.covered + ledger.covered() + avoid, jurisdiction=focus, area=ctx.area, flavour=flavour,
                 )
                 break
             except agents.ResearchError as exc:
                 if exc.brief:  # remember the thin topic too, so later runs look elsewhere
-                    ledger.record(run_id=ctx.run_dir.name, article=ctx.index, focus=focus, brief=exc.brief)
+                    ledger.record(run_id=ctx.run_dir.name, article=ctx.index, focus=focus, brief=exc.brief, flavour=ctx.flavour)
                 if attempt == 2:
                     raise
                 # One more try rather than losing the article: primary sources for some topics simply do not load
@@ -217,7 +222,7 @@ async def run_article(ctx: ArticleContext) -> ArticleResult:
                 ctx.emit(f"{where}: research did not produce enough ({exc}); trying once more"
                          + (f" on the reserve question \"{spare['question']}\" ({focus})" if spare else ""),
                          level="warn", stage="research")
-        ledger.record(run_id=ctx.run_dir.name, article=ctx.index, focus=focus, brief=brief)
+        ledger.record(run_id=ctx.run_dir.name, article=ctx.index, focus=focus, brief=brief, flavour=ctx.flavour)
         agents.save_handoff(work, f"{ctx.stem}-1-brief.json", brief)
         notes_path.write_text(notes, encoding="utf-8")
         for rejected in brief["rejected_candidates"]:

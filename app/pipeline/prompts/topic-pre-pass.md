@@ -15,8 +15,7 @@ candidate look timely. If you are not reasonably sure an instrument exists and s
 
 ## Who the reader is, and what each slot gets
 
-The reader of every article is a United States legal team: in-house counsel or a law-firm lawyer advising a US
-business. The task says how many articles the run has. Propose one candidate per article, numbered in order, then a
+{{READER_SENTENCE}} The task says how many articles the run has. Propose one candidate per article, numbered in order, then a
 few spares at the end (the task says how many). The spares are the reserve: when an article's question dies in
 research, the next article takes a spare instead of guessing blind.
 
@@ -51,6 +50,10 @@ one jurisdiction are circling the same compliance event, one of them is wrong an
 
 The task also carries ALREADY COVERED, every question the pipeline has written or attempted. A candidate that repeats
 one of those is wasted, whichever jurisdiction it sits in.
+
+## This run's flavour
+
+{{FLAVOUR_BLOCK}}
 
 ## The bar a candidate has to clear
 

@@ -1,12 +1,14 @@
 Your job is the RESEARCH stage: find ONE question that legal teams are asking right now, and gather the sources to answer it.
 
-Audience: in-house legal teams and law-firm lawyers in the United States. The United Kingdom and India are not
+Audience: {{AUDIENCE}}. The United Kingdom and India are not
 audiences; they are exposures a US business has (it sells, employs, contracts, holds data or litigates there). The task
 gives a FOCUS JURISDICTION, the legal system the answer rests on, and a READER line. For a United States focus the
 question is domestic. For a United Kingdom or India focus the question is cross-border: it is the one the US legal team
 asks about its exposure there ("our UK subsidiary", "customers in India", "data we hold on UK residents"), never the one
 a company based in that country would ask. Stay with the focus unless you cannot find a strong question there; then
 switch to the United States and say why. Never pick a topic outside these three legal systems.
+
+{{FLAVOUR_BLOCK}}
 
 A good question scores on three axes. Weakness on any one of them is a reason to reject it.
 

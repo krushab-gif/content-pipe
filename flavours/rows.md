@@ -1,5 +1,7 @@
 # Flavour rows A to D and the distinctness test
 
+> Research record. The pipeline's final wording is in `flavours/table.md` (three flavours: rows B and C below were merged into Financial services and row D became Startups, per Krushabh's decision on 2026-11-05).
+
 Date of research: 2026-11-05. US only. Written for the pipeline configuration, so field wording is meant to be copied as is.
 
 Tags: [M] measured, read from the URL given. [E] estimated, method stated. [S] the source was only seen as a search-result summary, not opened (treat as unverified). Source marks in lists: (R) page opened and read this run. (U) URL answered HTTP 200 to a script check, page not read in full. Cornell LII is used for statute and CFR text because ecfr.gov redirects to a block page for scripts.

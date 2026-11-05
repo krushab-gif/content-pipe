@@ -118,6 +118,12 @@ AREA_WORDS = {
 }
 
 
+# Sector runs rank the same archives by their own words (flavours.py is the one place those words live).
+from . import flavours as _flavours  # noqa: E402
+
+AREA_WORDS.update(_flavours.demand_words())
+
+
 def _is_question(title: str) -> bool:
     t = title.strip().lower()
     return t.endswith("?") or t.startswith(QUESTION_STARTS)

@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, SecretStr, field_validator, model_validat
 from .config import Settings, load_settings
 from .pipeline.browser import BrowserFactory, LoginError, open_browser
 from .pipeline.login_check import check_login, latest_screenshot
+from .pipeline import flavours
 from .pipeline.stages import STAGES, Credentials
 from .pipeline.llm import LLMFactory, open_llm
 from .publish.manager import PublishBusy, PublishManager, PublishRejected, destinations
@@ -102,6 +103,15 @@ class RunRequest(LoginFields):
     topics: list[str] = Field(default_factory=list)
     publish: bool = True  # closing step: each finished article is posted to WordPress.com (lab default)
     sites: list[str] = Field(default_factory=list, max_length=8)  # WordPress sites to spread the run across
+    flavour: str = "default"  # sector of the run; one of flavours.KEYS
+
+    @field_validator("flavour")
+    @classmethod
+    def _flavour(cls, value: str) -> str:
+        key = (value or "default").strip()
+        if key not in flavours.KEYS:
+            raise ValueError("Flavour must be one of: " + ", ".join(flavours.KEYS))
+        return key
 
     @field_validator("topics")
     @classmethod
@@ -177,6 +187,7 @@ def create_app(
                 "max_parallel_articles": settings.max_parallel_articles,  # 0 = automatic (accounts x demos + 2)
             },
             "stages": [{"key": key, "label": label} for key, label in STAGES],
+            "flavours": flavours.describe(),
             "active_run": active.id if active else None,
             "active_runs": [run.id for run in manager.active_runs()],
             "can_start": manager.can_start(),
@@ -231,7 +242,8 @@ def create_app(
         known = settings.wpcom_sites or ((settings.wpcom_site,) if settings.wpcom_site else ())
         chosen = [site for site in body.sites if site in known] or list(known[:1])
         try:
-            run = manager.start(body.resolve(settings), body.count, body.topics, auto_publish=body.publish, sites=chosen)
+            run = manager.start(body.resolve(settings), body.count, body.topics, auto_publish=body.publish, sites=chosen,
+                                flavour=body.flavour)
         except RunInProgress:
             raise run_slots_full()
         except AccountBusy as exc:

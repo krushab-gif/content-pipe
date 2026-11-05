@@ -30,7 +30,7 @@ from .pipeline.ledger import Ledger
 from .pipeline import parts
 from .pipeline.demo import DemoError
 from .pipeline.llm import LLMError, LLMFactory, open_llm, usage_cost
-from .pipeline import topics
+from .pipeline import flavours, topics
 from .pipeline.stages import (
     ArticleContext,
     ArticleResult,
@@ -75,6 +75,7 @@ class Run:
     events: list[dict[str, Any]] = field(default_factory=list)
     auto_publish: bool = False  # closing step: send each finished article to WordPress.com
     sites: list[str] = field(default_factory=list)  # WordPress sites this run may publish to, in turn
+    flavour: str = "default"  # sector of the run (flavours.KEYS): who the reader is, which questions may be picked
     account_problems: list[dict[str, Any]] = field(default_factory=list)  # accounts that could not sign in
     accounts_signed_in: int = 0  # accounts this run is actually working with
     _secrets: list[str] = field(default_factory=list, repr=False)
@@ -130,6 +131,7 @@ class Run:
             "error": self.error,
             "auto_publish": self.auto_publish,
             "sites": self.sites,
+            "flavour": self.flavour,
             "account_problems": self.account_problems,
             "accounts_signed_in": self.accounts_signed_in,
             "paused": self.paused,
@@ -328,6 +330,7 @@ class RunManager:
                     finished_at=data.get("finished_at"),
                     auto_publish=bool(data.get("auto_publish", False)),
                     sites=list(data.get("sites") or []),
+                    flavour=str(data.get("flavour") or "default"),
                     account_problems=data.get("account_problems", []),
                     accounts_signed_in=int(data.get("accounts_signed_in", 0) or 0),
                 )
@@ -419,8 +422,9 @@ class RunManager:
         self._checking = False
 
     def start(self, accounts: Credentials | list[Credentials], count: int, topics: list[str],
-              auto_publish: bool = False, sites: list[str] | None = None) -> Run:
+              auto_publish: bool = False, sites: list[str] | None = None, flavour: str = "default") -> Run:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        chosen = flavours.get(flavour)  # KeyError for a name that is not a flavour: the API validates first
         run = Run(
             id=f"{stamp}-{secrets.token_hex(2)}",
             created_at=_now(),
@@ -428,6 +432,7 @@ class RunManager:
             topics=topics,
             auto_publish=auto_publish,
             sites=list(sites or []),
+            flavour=chosen.key,
         )
         accounts = _as_accounts(accounts)
         self._claim(run, accounts)
@@ -435,6 +440,7 @@ class RunManager:
         self.runs[run.id] = run
         self._save(run)
         self.emit(run, f"Run started: {count} article(s) requested"
+                  + ("" if chosen.default else f", {chosen.label} flavour (reader: {chosen.reader})")
                   + (f", Irys demos split across {len(accounts)} accounts" if len(accounts) > 1 else "")
                   + (", each article goes to WordPress.com when ready" if auto_publish else "")
                   + (f", split in turn across {len(run.sites)} sites" if auto_publish and len(run.sites) > 1 else ""), stage=None)
@@ -623,17 +629,20 @@ class RunManager:
         slots = sorted((index, focus) for index, (focus, _area) in plan.items())
         llm = self.llm_factory(self.settings, emit)
         store = parts.Store(self.settings.output_dir)
+        token = flavours.current.set(run.flavour)  # the pre-pass prompt is filled for this run's flavour
         try:
             covered = ledger.covered_entries()
             added = await store.backfill(llm, covered)
             if added:
                 self.emit(run, f"Split {added} past article(s) into their five parts for the duplicate check")
-            chosen, reserve, dropped = await topics.propose(llm, slots=slots, covered=covered, store=store)
+            chosen, reserve, dropped = await topics.propose(llm, slots=slots, covered=covered, store=store,
+                                                            flavour=flavours.get(run.flavour))
         except (LLMError, OSError) as exc:
             self.emit(run, f"Could not plan this run's topics up front ({exc}); each article will choose its own",
                       level="warn")
             return {}, []
         finally:
+            flavours.current.reset(token)
             self._merge_usage(self._run_dir(run.id) / "work" / "run-usage.json", llm)
         for line in dropped:
             self.emit(run, f"Topic plan: dropped a candidate, {line}", level="warn")
@@ -797,6 +806,7 @@ class RunManager:
                             reserve=reserve,
                             focus=focus,
                             area=area,
+                            flavour=run.flavour,
                             gate=run.hold_if_paused,
                             lanes=pool,
                             signup=signup,

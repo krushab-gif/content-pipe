@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from . import checks, demand
+from . import checks, demand, flavours
 from .demo import DemoRun, irys_timings, verified_quote
 from .docx_builder import build_docx
 from .llm import LLM
@@ -209,7 +209,8 @@ REVIEWERS = {
 
 
 def _read(name: str) -> str:
-    return (_DIR / name).read_text(encoding="utf-8")
+    """A prompt file with its flavour tokens filled for the flavour current in this asyncio context (see flavours)."""
+    return flavours.fill((_DIR / name).read_text(encoding="utf-8"))
 
 
 def _facts() -> str:
@@ -239,17 +240,19 @@ from .ledger import JURISDICTIONS  # noqa: E402
 
 
 async def research(
-    llm: LLM, *, suggested: str | None, covered: list[str], jurisdiction: str = JURISDICTIONS[0], area: str | None = None
+    llm: LLM, *, suggested: str | None, covered: list[str], jurisdiction: str = JURISDICTIONS[0], area: str | None = None,
+    flavour: flavours.Flavour | None = None,
 ) -> tuple[dict[str, Any], str]:
-    """Returns (brief, raw research notes). Sources whose URL the tools never returned are dropped."""
+    """Returns (brief, raw research notes). Sources whose URL the tools never returned are dropped.
+
+    `flavour` (default: the general run) sets the READER line and the demand words; the sector rules themselves
+    reach the model through the research.md tokens, filled by `_read` for the same flavour."""
+    flavour = flavour or flavours.get()
     today = date.today().isoformat()
     user = f"Today is {today}.\n\nFOCUS JURISDICTION: {jurisdiction}\n"
-    if jurisdiction == JURISDICTIONS[0]:
-        user += "READER: a United States legal team; this is a domestic question.\n\n"
-    else:
-        user += (f"READER: a United States legal team whose business is exposed to {jurisdiction} law because it sells, "
-                 f"employs, contracts, holds data or litigates there. This is a cross-border question: frame it as that "
-                 f"reader asks it, never as a company based in {jurisdiction} would.\n\n")
+    user += flavours.reader_line(flavour, jurisdiction, JURISDICTIONS[0])
+    if not flavour.default:
+        user += f"THIS RUN: the {flavour.label} run. Every article in it is for this reader; the system prompt says what belongs to it.\n\n"
     if area:
         user += (f"PRACTICE AREA FOR THIS ARTICLE: {area}. Other articles in this run are being researched at the same "
                  "time in other areas; stay in this one so they do not overlap.\n\n")
@@ -258,7 +261,7 @@ async def research(
         if suggested
         else "No topic was suggested. Find and choose one yourself.\n\n"
     )
-    signals = await demand.collect(jurisdiction=jurisdiction, area=area)
+    signals = await demand.collect(jurisdiction=jurisdiction, area=area or (None if flavour.default else flavour.key))
     user += demand.as_prompt_block(signals) + "\n\n"
     user += "ALREADY COVERED (do not repeat):\n" + ("\n".join(f"- {t}" for t in covered) if covered else "- nothing yet")
     result = await llm.research(system=_system(_read("research.md")), user=user)

@@ -105,7 +105,9 @@ class Ledger:
         own jurisdiction wording is free text ("United States (federal)") and is not used here."""
         return [f"{e.get('question') or e.get('topic')} ({e.get('focus') or ''})" for e in self.covered_entries()]
 
-    def record(self, *, run_id: str, article: int, focus: str, brief: dict[str, Any]) -> None:
+    def record(self, *, run_id: str, article: int, focus: str, brief: dict[str, Any], flavour: str | None = None) -> None:
+        """`flavour` is additive: a sector run tags its entry, the general run (and production, which never sends
+        one) writes the same entry as before. Every entry feeds ALREADY COVERED whichever flavour wrote it."""
         with self._locked():
             entries = self._load()
             entry: dict[str, Any] = {
@@ -120,6 +122,8 @@ class Ledger:
             }
             if SOURCE:
                 entry["source"] = SOURCE
+            if flavour and flavour != "default":
+                entry["flavour"] = flavour
             entries.append(entry)
             self._save(entries)
 

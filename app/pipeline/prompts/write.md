@@ -1,6 +1,6 @@
 Your job is the WRITE stage. Write the article from the plan. Output blocks only.
 
-Write for a busy legal team that arrived from a search or an AI assistant with one question. Answer it immediately,
+Write for a busy {{WRITE_READER}} that arrived from a search or an AI assistant with one question. Answer it immediately,
 make them see why it matters to them, tell them what to do, and show them how to get it done. Do not lecture: no
 history, no textbook background, no "it is worth understanding". Second person ("you", "your team") is fine.
 

@@ -92,6 +92,7 @@ async function loadStatus() {
   $("target").textContent = status.config.app_host ? `Target: ${status.config.app_host}` : "";
   $("count").max = String(state.maxArticles);
   $("count-hint").textContent = `Up to ${state.maxArticles} per run.`;
+  renderFlavours(status.flavours || []);
 
   const banner = $("config-banner");
   if (status.config.ok) {
@@ -103,6 +104,30 @@ async function loadStatus() {
       "Fix it in the .env file and restart the container.";
   }
   return status;
+}
+
+function renderFlavours(flavours) {
+  const select = $("flavour");
+  const keep = select.value;
+  select.replaceChildren();
+  for (const flavour of flavours) {
+    const option = make("option");
+    option.value = flavour.key;
+    option.textContent = flavour.label;
+    select.append(option);
+  }
+  if (flavours.some((f) => f.key === keep)) select.value = keep;
+  state.flavours = flavours;
+  if (!select.dataset.bound) {
+    select.dataset.bound = "1";
+    select.addEventListener("change", showFlavourHint);
+  }
+  showFlavourHint();
+}
+
+function showFlavourHint() {
+  const chosen = (state.flavours || []).find((f) => f.key === $("flavour").value);
+  $("flavour-hint").textContent = chosen ? `Every article in this run is written for ${chosen.reader}.` : "";
 }
 
 // ---------- history ----------
@@ -733,6 +758,7 @@ function readForm() {
   const values = {
     count: Number($("count").value),
     topics: $("topics").value.split("\n").map((line) => line.trim()).filter(Boolean),
+    flavour: $("flavour").value || "default",
   };
   const typed = typedAccount();
   if (state.accounts.length) values.accounts = selectedAccounts();
