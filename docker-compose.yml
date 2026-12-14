@@ -16,6 +16,6 @@ services:
                                 # restart (seconds) instead of a rebuild (minutes), and the container
                                 # can never silently drift behind what is on disk.
       - ./output:/data/output   # generated .docx files, previews, screenshots, run logs
-      - ../irys-content-pipeline/state:/data/state  # SHARED with production: one topic ledger for both copies
+      - ./state:/data/state     # topic ledger (topics.json): every question already written, so runs never repeat one
       - ./prompts:/srv/prompts:ro  # product-facts.md: your edits apply on the next run, no rebuild
     restart: unless-stopped

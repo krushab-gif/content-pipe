@@ -54,13 +54,14 @@ coverage.xml
 .env
 .idea
 
-output
-state
 # lab-only: keep secrets and generated output out of version control
 .env
 .env.*
 !.env.example
-output/
-state/
 experiments/**/*.jsonl
 experiments/**/*.png
+output/*
+!output/.gitkeep
+state/*
+!state/topics.json
+.DS_Store
